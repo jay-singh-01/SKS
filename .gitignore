@@ -7,3 +7,9 @@ test-results/
 playwright-report/
 content/catalogues/*/pdf-pages/
 .env
+public/og/
+public/icons/
+public/sg/
+public/favicon.svg
+public/favicon.png
+public/manifest.webmanifest
