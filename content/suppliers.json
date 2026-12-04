@@ -1,0 +1,116 @@
+[
+  {
+    "id": "ksic",
+    "name": "KSIC Mysore Silk",
+    "credit": "Karnataka Silk Industries Corporation",
+    "knownFor": "Genuine Mysore silk, carrying the KSIC mark",
+    "site": "https://www.ksicsilk.com",
+    "permission": "pending",
+    "defaultWeave": "mysore-silk",
+    "catalogueUrls": [
+      "https://www.ksicsilk.com/product/getArticleList",
+      "https://www.ksicsilk.com/product/getArticleList?l=0&h=15000",
+      "https://www.ksicsilk.com/product/getArticleList?l=15000&h=30000",
+      "https://www.ksicsilk.com/product/getArticleList?l=30000&h=40000",
+      "https://www.ksicsilk.com/product/getArticleList?l=40000&h=1000000"
+    ],
+    "exclude": "shirt|kurta|tie|pocket|dhoti|veshti|stole"
+  },
+  {
+    "id": "apco",
+    "name": "APCO Handlooms",
+    "credit": "Andhra Pradesh State Handloom Weavers' Co-operative Society",
+    "knownFor": "Dharmavaram silk and other Andhra handlooms",
+    "site": "https://apcohandlooms.com",
+    "permission": "pending",
+    "defaultWeave": "dharmavaram",
+    "catalogueUrls": [
+      "https://apcohandlooms.com/product-category/sarees/silk-sarees/dharmavaram-silk/"
+    ],
+    "exclude": "shop"
+  },
+  {
+    "id": "laxmipati",
+    "name": "Laxmipati Sarees",
+    "credit": "Laxmipati Sarees, Surat",
+    "knownFor": "Printed, fancy and designer sarees",
+    "site": "https://laxmipati.com",
+    "permission": "pending",
+    "defaultWeave": "fancy-designer",
+    "catalogueUrls": [
+      "https://laxmipati.com"
+    ],
+    "exclude": "best seller"
+  },
+  {
+    "id": "vipul",
+    "name": "Vipul Fashions",
+    "credit": "Vipul Fashions, Surat",
+    "knownFor": "Printed, fancy and designer sarees; salwar suits",
+    "site": "https://corporate.vipulfashions.com",
+    "permission": "pending",
+    "defaultWeave": "fancy-designer",
+    "catalogueUrls": [
+      "https://corporate.vipulfashions.com/brands"
+    ]
+  },
+  {
+    "id": "rajtex",
+    "name": "Rajtex",
+    "credit": "Rajtex, Surat",
+    "knownFor": "Tissue, khadi and silk weaving sarees",
+    "site": "",
+    "permission": "pending",
+    "defaultWeave": "fancy-designer",
+    "catalogueUrls": []
+  },
+  {
+    "id": "vandana",
+    "name": "Vandana Sarees",
+    "credit": "Vandana Sarees, Varanasi",
+    "knownFor": "Banarasi silk sarees and fabrics",
+    "site": "https://vandanasarees.com",
+    "permission": "pending",
+    "defaultWeave": "banarasi",
+    "catalogueUrls": [
+      "https://vandanasarees.com/pages/saree-manufacturer"
+    ],
+    "exclude": "manufacturer"
+  },
+  {
+    "id": "lakshaya",
+    "name": "Kanchipuram Lakshaya Silks",
+    "credit": "Kanchipuram Lakshaya Silks",
+    "knownFor": "Kanchipuram silk sarees",
+    "site": "",
+    "permission": "pending",
+    "defaultWeave": "kanchipuram-pattu",
+    "catalogueUrls": [
+      "https://www.textileinfomedia.com/kanchipuram-lakshaya-silks"
+    ]
+  },
+  {
+    "id": "cvr",
+    "name": "CVR Silk Sarees",
+    "credit": "CVR Silk Sarees, Dharmavaram",
+    "knownFor": "Dharmavaram and Uppada pattu, soft silk",
+    "site": "",
+    "permission": "pending",
+    "defaultWeave": "dharmavaram",
+    "catalogueUrls": [
+      "https://www.textileinfomedia.com/cvr-silk-sarees"
+    ]
+  },
+  {
+    "id": "handloomall",
+    "name": "Handloomall",
+    "credit": "Handloomall, Pochampally",
+    "knownFor": "Pochampally ikat silk and cotton sarees",
+    "site": "",
+    "permission": "pending",
+    "defaultWeave": "pochampally-ikat",
+    "catalogueUrls": [
+      "https://m.indiamart.com/handloomall"
+    ]
+  }
+]

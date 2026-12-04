@@ -1,0 +1,178 @@
+[
+  {
+    "slot": "hero",
+    "file": "hero.jpg",
+    "alt": "A woman in a purple and gold silk sari",
+    "credit": "Photo by Bella Pon Fruitsia on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/wcgCFUi_Zws"
+  },
+  {
+    "slot": "bride-green",
+    "file": "bride-green.jpg",
+    "alt": "A smiling woman in a green, gold and red silk sari",
+    "credit": "Photo by Bella Pon Fruitsia on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/y9HsMX3-mUY"
+  },
+  {
+    "slot": "bride-red-1",
+    "file": "bride-red-1.jpg",
+    "alt": "A bride in a red and gold bridal outfit",
+    "credit": "Photo by Harsh Gupta on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/2DZmm6QKFQE"
+  },
+  {
+    "slot": "bride-red-2",
+    "file": "bride-red-2.jpg",
+    "alt": "A bride in red and gold, close portrait",
+    "credit": "Photo by Harsh Gupta on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/EIrDRTmfJc4"
+  },
+  {
+    "slot": "bride-veil",
+    "file": "bride-veil.jpg",
+    "alt": "A woman in red and gold holding a dupatta over her head",
+    "credit": "Photo by Jenish Ghaadiya on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/T6F0IrysJjg"
+  },
+  {
+    "slot": "wedding-down",
+    "file": "wedding-down.jpg",
+    "alt": "A woman in a wedding sari looking down",
+    "credit": "Photo by Dollar Gill on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/T-PUQaJ8YEw"
+  },
+  {
+    "slot": "pink-gold",
+    "file": "pink-gold.jpg",
+    "alt": "A woman in a pink and orange sari with gold jewellery",
+    "credit": "Photo by Sabesh Photography LTD on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/Xqa_NWl4xEY"
+  },
+  {
+    "slot": "white-red",
+    "file": "white-red.jpg",
+    "alt": "A woman in a white and red sari",
+    "credit": "Photo by Sabesh Photography LTD on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/j7Ljsqhnwag"
+  },
+  {
+    "slot": "red-white-trees",
+    "file": "red-white-trees.jpg",
+    "alt": "A woman in a red and white sari among green trees",
+    "credit": "Photo by Sabesh Photography LTD on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/rjgFxE3eARQ"
+  },
+  {
+    "slot": "posing",
+    "file": "posing.jpg",
+    "alt": "A woman in a silk sari posing",
+    "credit": "Photo by shades by 43 on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/Rm9DL9DmGi4"
+  },
+  {
+    "slot": "colourful",
+    "file": "colourful.jpg",
+    "alt": "A woman in a colourful sari",
+    "credit": "Photo by Horitoki Ltd on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/dCuCMZ9XnHg"
+  },
+  {
+    "slot": "red-brown",
+    "file": "red-brown.jpg",
+    "alt": "A woman in a red and brown sari",
+    "credit": "Photo by Bulbul Ahmed on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/xTrp1WOq2Do"
+  },
+  {
+    "slot": "blue-yellow",
+    "file": "blue-yellow.jpg",
+    "alt": "A woman in a blue and yellow sari",
+    "credit": "Photo by Bulbul Ahmed on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/tjRs987fPfg"
+  },
+  {
+    "slot": "pink-porch",
+    "file": "pink-porch.jpg",
+    "alt": "A woman in a pink sari on a porch",
+    "credit": "Photo by Ghunnghat Delhi on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/nQAseP3G96Q"
+  },
+  {
+    "slot": "teal-fabric",
+    "file": "teal-fabric.jpg",
+    "alt": "Close-up of teal silk fabric",
+    "credit": "Photo by Jatin Gajjar on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/dQO-3ud96rQ"
+  },
+  {
+    "slot": "fabric-pile",
+    "file": "fabric-pile.jpg",
+    "alt": "A pile of folded fabrics on a table",
+    "credit": "Photo by Jainica Dhingra on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/udCX1mvNFos"
+  },
+  {
+    "slot": "gold-threads",
+    "file": "gold-threads.jpg",
+    "alt": "Golden threads hanging on a loom",
+    "credit": "Photo by Esha Verma on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/LeYd0uXln3I"
+  },
+  {
+    "slot": "loom-weaver",
+    "file": "loom-weaver.jpg",
+    "alt": "A weaver working a patterned textile on a wooden loom",
+    "credit": "Photo by Apekshit Srivastava on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/BaoQqcXusxE"
+  },
+  {
+    "slot": "yarn-shelf",
+    "file": "yarn-shelf.jpg",
+    "alt": "Bunches of colourful yarn on a wooden shelf",
+    "credit": "Photo by Esha Verma on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/e48_y97OUMU"
+  },
+  {
+    "slot": "market-street",
+    "file": "market-street.jpg",
+    "alt": "A narrow street lined with clothing shops",
+    "credit": "Photo by ABHIRAM PH on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/zy8sSOXi2D0"
+  },
+  {
+    "slot": "textiles-stack",
+    "file": "textiles-stack.jpg",
+    "alt": "Colourful patterned textiles stacked for sale",
+    "credit": "Photo by Sounak Mukherjee on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/bsxCeDUuprM"
+  },
+  {
+    "slot": "fabric-market",
+    "file": "fabric-market.jpg",
+    "alt": "A woman examining fabric at a market",
+    "credit": "Photo by Kushali Bhagat on Unsplash",
+    "licence": "Unsplash License",
+    "source": "https://unsplash.com/photos/VichkCkTQ3c"
+  }
+]
