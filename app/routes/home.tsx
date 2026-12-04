@@ -1,3 +1,4 @@
+import { Suspense, type ReactNode } from "react";
 import { site } from "@content/site";
 import { stores } from "@content/stores";
 import { imageMeta } from "~/lib/images";
@@ -51,17 +52,23 @@ export default function Home() {
     <div className="relative">
       <ZariThread />
       <Hero />
-      <StoriesRail />
+      <Scene><StoriesRail /></Scene>
       <TempleBorder className="bg-ink" />
-      <ThreadMap />
-      <Loom />
-      <Reels />
-      <Play />
-      <BridalTrunk />
-      <FindYourSaree />
-      <FestivalEdit />
-      <VisitCTA />
-      <Knot />
+      <Scene><ThreadMap /></Scene>
+      <Scene><Loom /></Scene>
+      <Scene><Reels /></Scene>
+      <Scene><Play /></Scene>
+      <Scene><BridalTrunk /></Scene>
+      <Scene><FindYourSaree /></Scene>
+      <Scene><FestivalEdit /></Scene>
+      <Scene><VisitCTA /></Scene>
+      <Scene><Knot /></Scene>
     </div>
   );
+}
+
+// Each scene is its own Suspense boundary, so React hydrates them as separate units and yields in between
+// (no single long hydration task on mid-range phones).
+function Scene({ children }: { children: ReactNode }) {
+  return <Suspense fallback={null}>{children}</Suspense>;
 }

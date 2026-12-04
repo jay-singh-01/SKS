@@ -11,9 +11,11 @@ export const telUrl = (s: Store) => (s.phone ? `tel:${s.phone}` : "");
 export const waUrl = (number: string, text: string) => `https://wa.me/${digits(number)}?text=${encodeURIComponent(text)}`;
 
 /** Display format: +91 94402 51581 for mobiles, 08554 276374 for landlines. */
+// STD codes of our five towns: Anantapur 8554, Kurnool 8518, Nandyal 8514, Adoni 8512, Raichur 8532.
+const LANDLINE = /^(8554|8518|8514|8512|8532)/;
 export function displayPhone(e164: string) {
   const d = digits(e164).replace(/^91/, "");
-  return /^[6-9]/.test(d) ? `+91 ${d.slice(0, 5)} ${d.slice(5)}` : `0${d.slice(0, 4)} ${d.slice(4)}`;
+  return LANDLINE.test(d) ? `0${d.slice(0, 4)} ${d.slice(4)}` : `+91 ${d.slice(0, 5)} ${d.slice(5)}`;
 }
 
 /**

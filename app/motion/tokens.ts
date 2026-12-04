@@ -4,11 +4,6 @@ export const ease = {
   drape: [0.65, 0, 0.35, 1] as const, // scene changes
   thread: [0.33, 0, 0.15, 1] as const, // line drawing
 };
-export const gsapEase = {
-  silk: "silk",
-  drape: "drape",
-  thread: "thread",
-};
 export const spring = {
   tap: { type: "spring", stiffness: 260, damping: 26 } as const,
   sheet: { type: "spring", stiffness: 140, damping: 22 } as const,
@@ -16,4 +11,3 @@ export const spring = {
 };
 export const dur = { micro: 0.15, ui: 0.26, reveal: 0.7, page: 0.52 };
 export const stagger = 0.055;
-export const scrub = 0.8;

@@ -17,7 +17,7 @@ const SwipeDeck = lazy(() => import("~/components/SwipeDeck").then((m) => ({ def
 
 export function FindYourSaree() {
   return (
-    <section className="ivory-page relative overflow-hidden pb-20 pt-20" aria-labelledby="quiz-title" id="find">
+    <section className="cv ivory-page relative overflow-hidden pb-20 pt-20" aria-labelledby="quiz-title" id="find">
       <div className="px-5">
         <p className="kicker">Find your saree</p>
         <h2 id="quiz-title" className="display mt-2 text-[clamp(2.4rem,11vw,5rem)]">

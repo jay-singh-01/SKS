@@ -37,7 +37,7 @@ export function Play() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-ink pb-8 pt-20" aria-labelledby="play-title" id="play">
+    <section className="cv relative overflow-hidden bg-ink pb-8 pt-20" aria-labelledby="play-title" id="play">
       <div className="pointer-events-none absolute -left-10 top-24 h-40 w-[120%] text-ivory/[0.05]" aria-hidden="true">
         <Supergraphic word="rangu" className="h-full" />
       </div>

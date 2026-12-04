@@ -1,8 +1,5 @@
-import { ViewTransition, useEffect } from "react";
+import { Suspense, ViewTransition, useEffect } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useMatches, type LinksFunction } from "react-router";
-import "@fontsource-variable/fraunces";
-import "@fontsource-variable/fraunces/wght-italic.css";
-import "@fontsource-variable/anek-latin";
 import "@fontsource-variable/anek-telugu";
 import "@fontsource-variable/anek-kannada";
 import "./styles/app.css";
@@ -16,10 +13,12 @@ import { BottomBar } from "./components/BottomBar";
 import { Footer } from "./components/Footer";
 import { Sheets } from "./components/Sheets";
 import { NavThread, ScrollThread } from "./components/Progress";
+import { PullToRefresh } from "./components/PullToRefresh";
 import { setAccent } from "./lib/state";
 import type { Route } from "./+types/root";
 
 export const links: LinksFunction = () => [
+  { rel: "preload", href: "/fonts/fraunces-roman.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
   { rel: "manifest", href: "/manifest.webmanifest" },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
@@ -95,9 +94,14 @@ export default function App() {
           <Outlet />
         </main>
       </ViewTransition>
-      {!bare && <Footer />}
+      {!bare && (
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
+      )}
       {!bare && <BottomBar />}
       <Sheets />
+      <PullToRefresh />
       <div className="grain" aria-hidden="true" />
     </>
   );

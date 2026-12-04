@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --test tests/unit/
+      - run: npm run build
+        env: { SITE_URL: "https://example.netlify.app" }
+      - run: npm run budgets
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - name: Lighthouse (mobile)
+        run: |
+          npx --yes @lhci/cli@latest autorun \
+            --collect.staticDistDir=build/client \
+            --collect.url=http://localhost/ --collect.url=http://localhost/stores/nandyal/ --collect.url=http://localhost/collections/banarasi/ \
+            --assert.assertions.categories:performance="warn;minScore=0.9" \
+            --assert.assertions.categories:accessibility="error;minScore=0.95" \
+            --assert.assertions.categories:seo="error;minScore=0.95" \
+            --assert.assertions.categories:best-practices="warn;minScore=0.95" \
+            --upload.target=temporary-public-storage

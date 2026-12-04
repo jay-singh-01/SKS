@@ -36,7 +36,7 @@ export function BridalTrunk({ standalone = false }: { standalone?: boolean }) {
   };
 
   return (
-    <section ref={ref} className={`trunk relative overflow-hidden bg-maroon ${shimmer ? "is-shimmer" : ""}`} aria-labelledby="bridal-title" id="bridal">
+    <section ref={ref} className={`cv trunk relative overflow-hidden bg-maroon ${shimmer ? "is-shimmer" : ""}`} aria-labelledby="bridal-title" id="bridal">
       <div className="checks pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 top-10 flex justify-center text-ivory/[0.08]" aria-hidden="true">
         <Supergraphic word="pelli" className="h-[26vh]" />

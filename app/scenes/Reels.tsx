@@ -26,7 +26,7 @@ const REELS: CatalogueItem[] = (() => {
 export function Reels() {
   if (!REELS.length) return null;
   return (
-    <section className="relative bg-ink" aria-labelledby="reels-title" id="reels">
+    <section className="cv relative bg-ink" aria-labelledby="reels-title" id="reels">
       <div className="px-5 pb-6 pt-20">
         <p className="kicker">Drape reels</p>
         <h2 id="reels-title" className="display mt-2 text-[clamp(2.4rem,11vw,5rem)]">

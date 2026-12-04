@@ -22,7 +22,7 @@ export function FestivalEdit() {
   const days = f?.day && f.confirmed ? Math.ceil((new Date(f.day + "T00:00:00+05:30").getTime() - Date.now()) / 864e5) : null;
   if (!col) return null;
   return (
-    <section className="relative overflow-hidden bg-ink py-20" aria-labelledby="fest-title" style={{ ["--fest" as string]: theme.accent }}>
+    <section className="cv relative overflow-hidden bg-ink py-20" aria-labelledby="fest-title" style={{ ["--fest" as string]: theme.accent }}>
       <div className="absolute inset-0 opacity-30" style={{ background: `radial-gradient(90% 60% at 80% 10%, ${theme.accent}, transparent 70%)` }} aria-hidden="true" />
       <Kolam className="pointer-events-none absolute -right-16 top-10 h-64 w-64 text-zari/20" size={7} />
       <div className="relative px-5">
@@ -60,7 +60,7 @@ export function VisitCTA() {
   const { ordered } = useLocation();
   const list = ordered ?? stores;
   return (
-    <section className="ivory-page relative overflow-hidden pb-16 pt-20" aria-labelledby="visit-title">
+    <section className="cv ivory-page relative overflow-hidden pb-16 pt-20" aria-labelledby="visit-title">
       <TempleBorder tone="maroon" className="absolute inset-x-0 top-0" />
       <div className="px-5">
         <p className="kicker">Visit us</p>

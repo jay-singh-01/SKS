@@ -1,15 +1,14 @@
-// S4 "The loom". Weave cards on a horizontal track that moves like a shuttle as you scroll (sticky stage,
-// GSAP ScrollTrigger scrub). Cards skew with scroll velocity (clamped to 6°), warp threads shiver behind,
-// colour swatches drift off each card. Tapping a card morphs it into the collection page (shared element).
-// Tier C: a native horizontal rail with scroll-snap, no pinning.
+// S4 "The loom". Weave cards on a horizontal track that moves like a shuttle as you scroll: a sticky stage
+// plus a CSS view timeline (translateX(calc(-100% + 100vw)) across the section), so it runs off the main thread.
+// A tiny passive scroll listener (only while the loom is on screen) skews the cards with scroll velocity,
+// clamped to 6°, and makes the warp threads shiver. Tapping a card morphs it into the collection page.
+// Tier C and browsers without scroll timelines: a native horizontal rail with scroll-snap, no pinning.
 import { useEffect, useRef, ViewTransition } from "react";
 import { Link } from "react-router";
 import { collections } from "@content/collections";
 import { Picture } from "~/components/Picture";
 import { coverFor } from "~/lib/images";
-import { loadGsap } from "~/motion/gsap";
 import { getTier } from "~/motion/tier";
-import { scrub } from "~/motion/tokens";
 import { IconArrow } from "~/components/Icons";
 
 const LOOM = collections.filter((c) => coverFor(c)).slice(0, 12);
@@ -20,36 +19,32 @@ export function Loom() {
 
   useEffect(() => {
     if (getTier() === "c") return;
-    let ctx: { revert(): void } | undefined;
-    let alive = true;
-    loadGsap().then(({ gsap, ScrollTrigger }) => {
-      if (!alive || !section.current || !track.current) return;
-      ctx = gsap.context(() => {
-        const el = track.current!;
-        const stage = section.current!.querySelector<HTMLElement>(".loom-stage")!;
-        const setV = gsap.quickTo(stage, "--v", { duration: 0.5, ease: "power3" });
-        gsap.to(el, {
-          x: () => -(el.scrollWidth - innerWidth + 24),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section.current,
-            start: "top top",
-            end: "bottom bottom",
-            scrub,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => setV(gsap.utils.clamp(-6, 6, self.getVelocity() / -320)),
-          },
-        });
-      }, section);
-    });
+    const stage = section.current!.querySelector<HTMLElement>(".loom-stage")!;
+    let last = scrollY, v = 0, raf = 0, active = false;
+    const tick = () => {
+      v *= 0.86; // decay back to rest
+      stage.style.setProperty("--v", v.toFixed(2));
+      raf = Math.abs(v) > 0.05 ? requestAnimationFrame(tick) : (stage.style.setProperty("--v", "0"), 0);
+    };
+    const onScroll = () => {
+      const dy = scrollY - last;
+      last = scrollY;
+      if (!active) return;
+      v = Math.max(-6, Math.min(6, v + dy * -0.06));
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(([e]) => (active = e.isIntersecting));
+    io.observe(section.current!);
+    addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      alive = false;
-      ctx?.revert();
+      io.disconnect();
+      removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
   return (
-    <section ref={section} className="loom relative bg-ink-2" aria-labelledby="loom-title" id="loom">
+    <section ref={section} className="cv-loom loom relative bg-ink-2" aria-labelledby="loom-title" id="loom">
       <div className="loom-stage sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden [--v:0]">
         <div className="loom-warp pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative px-5">
@@ -58,7 +53,7 @@ export function Loom() {
             Every weave <em className="text-zari-text">has a story</em>
           </h2>
         </div>
-        <ul ref={track} className="loom-track rail relative mt-6 flex gap-4 px-5 will-change-transform">
+        <ul ref={track} className="loom-track rail relative mt-6 flex w-max gap-4 px-5">
           {LOOM.map((c, i) => (
             <li key={c.slug} className="loom-card w-[64vw] max-w-[320px] shrink-0 [scroll-snap-align:center]">
               <Link to={`/collections/${c.slug}`} className="group block" prefetch="viewport">
