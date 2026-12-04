@@ -43,8 +43,7 @@ let made = 0;
 for (const [key, src] of sources) {
   const stat = await fs.stat(src.file);
   const stamp = `${stat.size}-${Math.round(stat.mtimeMs)}`;
-  const last = WIDTHS.filter((w) => w <= (prev[key]?.w ?? 0)).at(-1) ?? 480;
-  if (prev[key]?.stamp === stamp && existsSync(path.join(OUT, `${key}-${last}.avif`))) {
+  if (prev[key]?.stamp === stamp && existsSync(path.join(OUT, `${key}-${prev[key].widths.at(-1)}.avif`))) {
     manifest[key] = { ...prev[key], alt: src.alt, credit: src.credit, licence: src.licence, source: src.source, kind: src.kind };
     continue;
   }
