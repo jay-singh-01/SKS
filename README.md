@@ -22,6 +22,7 @@ On an office network behind a proxy, run the import scripts with `NODE_USE_ENV_P
 | Festival themes and dates | `content/festivals.ts` (set `confirmed: true` to show a countdown) |
 | Quiz budgets and logic | `content/quiz.ts` |
 | Stories ("New at the store") | `content/stories.ts` + photos in `content/photos/` |
+| Drape reels from your videos | clips in `content/videos/` (`drape-1.mp4`…) + titles in `content/reels.ts` |
 | Your exchange and care promise | `content/promise.ts` |
 | Brand name, social handles, supplier images on/off | `content/site.ts` |
 | Every UI sentence | `content/i18n/en.ts` |

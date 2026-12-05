@@ -11,8 +11,23 @@ import { AskButton } from "~/components/StoreActions";
 import { addToTrunk } from "~/lib/state";
 import { haptic } from "~/lib/haptics";
 import { t } from "~/lib/i18n";
+import { reels as authored, type Reel } from "@content/reels";
+import { DrapeVideo, videoSlots } from "~/components/DrapeVideo";
 
-const REELS: CatalogueItem[] = (() => {
+// One shape for both kinds of reel: the owner's videos first, then catalogue stills.
+type ReelData = { key: string; title: string; weave?: string; stores: string[]; caption: string; ref: string; item?: CatalogueItem; video?: string };
+
+const VIDEO_REELS: ReelData[] = (() => {
+  const slots = videoSlots();
+  const listed = authored.filter((r) => slots.includes(r.video));
+  const extra: Reel[] = slots.filter((s) => s.startsWith("drape-") && !listed.some((r) => r.video === s)).map((s, i) => ({ video: s, title: `Drape ${i + 1}` }));
+  return [...listed, ...extra].map((r) => ({
+    key: `v-${r.video}`, title: r.title, weave: r.weave, stores: r.stores ?? [],
+    caption: "Filmed in our showroom", ref: r.video, video: r.video,
+  }));
+})();
+
+const STILLS: CatalogueItem[] = (() => {
   const pool = lifestyle();
   const featured = pool.filter((i) => i.featured);
   const seen = new Set<string>();
@@ -22,6 +37,11 @@ const REELS: CatalogueItem[] = (() => {
   for (const i of pool) if (out.length < 8 && !out.includes(i)) out.push(i);
   return out;
 })();
+
+const REELS: ReelData[] = [
+  ...VIDEO_REELS,
+  ...STILLS.map((item) => ({ key: item.id, title: displayName(item), weave: item.weave, stores: item.stores, caption: itemCaption(item), ref: item.id, item })),
+].slice(0, Math.max(8, VIDEO_REELS.length));
 
 export function Reels() {
   if (!REELS.length) return null;
@@ -37,7 +57,7 @@ export function Reels() {
       <div className="relative">
         <div className="rail h-[100svh] snap-y snap-mandatory overflow-y-auto overscroll-y-auto" role="feed" aria-label="Saree reels">
           {REELS.map((item, i) => (
-            <Reel key={item.id} item={item} index={i} total={REELS.length} />
+            <ReelView key={item.key} reel={item} index={i} total={REELS.length} />
           ))}
         </div>
         <a href="#play" className="chip absolute right-4 top-4 z-10 backdrop-blur">
@@ -48,7 +68,8 @@ export function Reels() {
   );
 }
 
-function Reel({ item, index, total }: { item: CatalogueItem; index: number; total: number }) {
+function ReelView({ reel, index, total }: { reel: ReelData; index: number; total: number }) {
+  const item = reel.item;
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(false);
   const [burst, setBurst] = useState(0);
@@ -58,7 +79,7 @@ function Reel({ item, index, total }: { item: CatalogueItem; index: number; tota
     io.observe(ref.current!);
     return () => io.disconnect();
   }, []);
-  const stores = item.stores.map((s) => storeById(s)).filter(Boolean);
+  const stores = reel.stores.map((s) => storeById(s)).filter(Boolean);
 
   return (
     <article
@@ -66,10 +87,10 @@ function Reel({ item, index, total }: { item: CatalogueItem; index: number; tota
       className="relative h-[100svh] snap-start snap-always overflow-hidden"
       aria-posinset={index + 1}
       aria-setsize={total}
-      aria-label={displayName(item)}
+      aria-label={reel.title}
       onPointerUp={() => {
         const now = performance.now();
-        if (now - lastTap.current < 300) {
+        if (item && now - lastTap.current < 300) {
           addToTrunk(item.id);
           setBurst((b) => b + 1);
           haptic(14);
@@ -77,9 +98,15 @@ function Reel({ item, index, total }: { item: CatalogueItem; index: number; tota
         lastTap.current = now;
       }}
     >
-      <Picture id={item.id} sizes="100vw" className="absolute inset-0" imgClassName={active ? "reel-play" : ""} position="50% 30%" />
-      <div className={`sheen absolute inset-0 transition-opacity duration-700 ${active ? "opacity-100" : "opacity-0"}`} />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_11_8/0.35),transparent_25%,transparent_50%,rgb(18_11_8/0.92))]" />
+      {reel.video ? (
+        <DrapeVideo slot={reel.video} label={reel.title} className="absolute inset-0" />
+      ) : (
+        <>
+          <Picture id={item!.id} sizes="100vw" className="absolute inset-0" imgClassName={active ? "reel-play" : ""} position="50% 30%" />
+          <div className={`sheen absolute inset-0 transition-opacity duration-700 ${active ? "opacity-100" : "opacity-0"}`} />
+        </>
+      )}
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(18_11_8/0.35),transparent_25%,transparent_50%,rgb(18_11_8/0.92))]" />
       {burst > 0 && (
         <span key={burst} className="pointer-events-none absolute left-1/2 top-1/2 h-24 w-24 text-[#ff4d6d] [animation:heart-pop_700ms_var(--ease-silk)_forwards]">
           <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full drop-shadow-[0_0_20px_rgb(255_77_109/0.7)]"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.5 3.6 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.3 0 5.5 3 4.2 6.3C19.5 15.4 12 20 12 20z" /></svg>
@@ -87,17 +114,17 @@ function Reel({ item, index, total }: { item: CatalogueItem; index: number; tota
         </span>
       )}
       <div className="absolute right-3 top-1/2 flex -translate-y-1/2 flex-col items-center gap-4">
-        <Heart id={item.id} size={26} className="h-14 w-14" />
+        {item && <Heart id={item.id} size={26} className="h-14 w-14" />}
       </div>
       <div className="absolute inset-x-0 bottom-0 px-5 pb-[calc(6.5rem+var(--safe-bottom))]">
-        <p className="kicker">{weaveName(item.weave)} · {String(index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}</p>
-        <h3 className="display mt-2 text-[2.4rem] leading-[0.95]">{displayName(item)}</h3>
+        <p className="kicker">{reel.weave ? `${weaveName(reel.weave)} · ` : ""}{String(index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}</p>
+        <h3 className="display mt-2 text-[2.4rem] leading-[0.95]">{reel.title}</h3>
         <div className="mt-3 flex flex-wrap gap-2">
           {stores.length ? stores.map((s) => <span key={s!.id} className="chip">{s!.town}</span>) : <span className="chip">{t.item.order}</span>}
         </div>
-        <p className="mt-2 text-[0.7rem] text-ivory/60">{itemCaption(item)}</p>
+        <p className="mt-2 text-[0.7rem] text-ivory/60">{reel.caption}</p>
         <div className="mt-4">
-          <AskButton text={t.wa.item(displayName(item), weaveName(item.weave), item.id)} store={stores[0]} />
+          <AskButton text={t.wa.item(reel.title, reel.weave ? weaveName(reel.weave) : "saree", reel.ref)} store={stores[0]} />
         </div>
       </div>
     </article>

@@ -8,6 +8,7 @@ import { markStorySeen } from "~/lib/state";
 import { directionsUrl } from "~/lib/links";
 import { t } from "~/lib/i18n";
 import { Picture } from "./Picture";
+import { DrapeVideo, videoMeta } from "./DrapeVideo";
 import { AskButton } from "./StoreActions";
 import { Heart } from "./Heart";
 import { IconClose, IconDirections } from "./Icons";
@@ -84,7 +85,11 @@ export default function StoryViewer({ rings, start, onClose }: { rings: Ring[]; 
       dragElastic={{ top: 0, bottom: 0.7 }}
       onDragEnd={(_, info) => info.offset.y > 120 && onClose()}
     >
-      <Picture key={`${ri}-${fi}`} id={frame.image} sizes="100vw" className="absolute inset-0" imgClassName="[animation:kenburns_6s_linear_both]" position="50% 25%" />
+      {frame.video && videoMeta(frame.video) ? (
+        <DrapeVideo key={`${ri}-${fi}`} slot={frame.video} label={frame.caption} autoPlay className="absolute inset-0" />
+      ) : (
+        <Picture key={`${ri}-${fi}`} id={frame.image} sizes="100vw" className="absolute inset-0" imgClassName="[animation:kenburns_6s_linear_both]" position="50% 25%" />
+      )}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.55),transparent_20%,transparent_55%,rgb(0_0_0/0.85))]" />
 
       <div className="absolute inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] flex gap-1" aria-hidden="true">

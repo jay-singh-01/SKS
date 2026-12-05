@@ -43,7 +43,7 @@ Every choice made while building, with the reason. Defaults from `Brief.md` sect
 | `content-visibility: auto` on below-the-fold scenes | Cut the first style and layout task from 1.1 s to about 0.45 s (4× CPU). |
 | Tier C users get the Weave Lens too (instead of a tap-to-zoom dialog) | It's a cheap, non-animated overlay that works the same on low-end phones. |
 | The thread map uses an original stylised projection, not map tiles | Brief section 6, S3. Rivers and borders are approximate by design. |
-| Drape videos: the reels play catalogue stills as Ken Burns reels | No videos exist yet. Video support in reels and stories is the next step once the owner shoots them (see `docs/PHOTO_SHOT_LIST.md`). |
+| Drape videos: pipeline ready (`scripts/videos.mjs` with ffmpeg-static), reels and stories play them | Clips in `content/videos/` become 720×1280 H.264 (about 1.2 Mbps, muted, fast-start) with AVIF posters. They play only when at least 60% visible; tier C taps to play. Until clips exist, the reels show catalogue stills. ffmpeg-static's install script is approved in `package.json` (`allowScripts`) so CI and Netlify can download the binary. |
 
 ## Words marked for native-speaker review
 
