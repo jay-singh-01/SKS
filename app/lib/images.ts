@@ -60,11 +60,12 @@ export function coverFor(c: Collection): string | undefined {
 
 /** Deterministic daily pick, seeded by the IST date. */
 export function sareeOfTheDay(date = new Date()) {
-  if (!catalogue.length) return undefined;
+  const pool = catalogue.filter((i) => i.supplier !== "ksic");
+  if (!pool.length) return undefined;
   const ymd = new Date(date.getTime() + 330 * 60_000).toISOString().slice(0, 10);
   let h = 0;
   for (const ch of ymd) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return catalogue[h % catalogue.length];
+  return pool[h % pool.length];
 }
 
 export const stockKeys = Object.entries(images).filter(([, m]) => m.kind !== "catalogue").map(([k]) => k);

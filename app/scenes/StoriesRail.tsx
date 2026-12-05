@@ -13,10 +13,13 @@ export function StoriesRail() {
   const [open, setOpen] = useState<number | null>(null);
   if (!rings.length) return null;
   return (
-    <section className="relative bg-ink pb-4 pt-6" aria-label="New at the store">
+    <section className="relative bg-ink pb-6 pt-8" aria-label="New at the store">
       <div className="flex items-end justify-between px-5">
-        <h2 className="kicker">New at the store</h2>
-        <span className="text-xs text-ivory-dim">Tap to watch</span>
+        <div>
+          <p className="kicker">Stories</p>
+          <h2 className="display mt-1 text-[1.9rem] leading-none">New at <em className="text-zari-text">the store</em></h2>
+        </div>
+        <span className="pb-1 text-xs text-ivory-dim">Tap to watch</span>
       </div>
       <ul className="rail mt-4 flex gap-4 overflow-x-auto px-5 pb-2 [scroll-snap-type:x_mandatory]">
         {rings.map((r, i) => {
@@ -24,16 +27,17 @@ export function StoriesRail() {
           return (
             <li key={r.id} className="shrink-0 [scroll-snap-align:start]">
               <button
-                className="flex w-[78px] flex-col items-center gap-2 active:scale-95 transition-transform"
+                className="flex w-[88px] flex-col items-center gap-2 active:scale-95 transition-transform"
                 onClick={() => (haptic(), setOpen(i))}
                 aria-label={`${r.label} story, ${r.frames.length} ${r.frames.length === 1 ? "frame" : "frames"}`}
               >
-                <span className={`rounded-full p-[2.5px] ${isSeen ? "bg-ivory/20" : "bg-[conic-gradient(from_200deg,#8a6a26,#e9cd84,#b3122e,#e9cd84,#8a6a26)]"}`}>
-                  <span className="block rounded-full bg-ink p-[2.5px]">
+                <span className="relative grid place-items-center rounded-full p-[3px]">
+                  <span aria-hidden="true" className={`absolute inset-0 rounded-full ${isSeen ? "bg-ivory/20" : "bg-[conic-gradient(from_0deg,#8a6a26,#f0d58e,#b3122e,#e9cd84,#8a6a26)] [animation:spin_6s_linear_infinite]"}`} />
+                  <span className="relative block rounded-full bg-ink p-[3px]">
                     {r.video ? (
-                      <img src={`/video/${r.video}.avif`} alt="" width={66} height={66} loading="lazy" className="h-[66px] w-[66px] rounded-full object-cover" />
+                      <img src={`/video/${r.video}.avif`} alt="" width={76} height={76} loading="lazy" className="h-[76px] w-[76px] rounded-full object-cover" />
                     ) : (
-                      <Picture id={r.cover} sizes="80px" className="h-[66px] w-[66px] rounded-full" position="50% 25%" />
+                      <Picture id={r.cover} sizes="80px" className="h-[76px] w-[76px] rounded-full" position="50% 25%" />
                     )}
                   </span>
                 </span>

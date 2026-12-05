@@ -7,7 +7,7 @@ import { stores } from "@content/stores";
 import { Picture } from "~/components/Picture";
 import { coverFor } from "~/lib/images";
 import { OpenBadge } from "~/components/StoreActions";
-import { openStore } from "~/components/Sheets";
+import { openPicker, openStore } from "~/components/Sheets";
 import { Monogram } from "~/components/Monogram";
 import { Kolam, TempleBorder } from "~/components/Ornaments";
 import { IconArrow } from "~/components/Icons";
@@ -96,13 +96,18 @@ export function VisitCTA() {
 /** Where the zari thread ends: it ties a knot that becomes the monogram. */
 export function Knot() {
   return (
-    <section className="relative flex flex-col items-center bg-ink pb-10 pt-16 text-center" aria-label="You've met all five stores">
-      <svg viewBox="0 0 120 160" className="knot h-40 w-32 text-zari" aria-hidden="true">
+    <section className="relative flex flex-col items-center overflow-hidden bg-ink pb-14 pt-16 text-center" aria-label="You've met all five stores">
+      <Kolam className="pointer-events-none absolute left-1/2 top-6 h-[340px] w-[340px] -translate-x-1/2 text-zari/15" size={9} />
+      <svg viewBox="0 0 120 160" className="knot relative h-36 w-28 text-zari" aria-hidden="true">
         <path className="knot-line" pathLength={1} d="M60 0 V60 C60 80 30 82 34 100 C38 118 82 116 86 98 C90 80 60 78 60 100 V118" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
-      <Monogram className="knot-mono -mt-6 h-16 w-16 text-zari" />
-      <p className="display mt-4 text-3xl italic">You've met all five stores.</p>
-      <p className="mt-2 text-sm text-ivory-dim">Now come and feel the silk.</p>
+      <Monogram className="knot-mono relative -mt-6 h-16 w-16 text-zari drop-shadow-[0_0_18px_rgb(233_205_132/0.5)]" />
+      <p className="kicker relative mt-6">The thread ends here</p>
+      <p className="display relative mt-2 text-[2.4rem] italic leading-tight">You've met all<br />five stores.</p>
+      <p className="relative mt-3 text-sm text-ivory-dim">Now come and feel the silk.</p>
+      <div className="relative mt-6 flex gap-2">
+        <button className="btn btn-gold" onClick={openPicker}>Find your nearest Shobha</button>
+      </div>
     </section>
   );
 }
