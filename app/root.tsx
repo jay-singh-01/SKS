@@ -7,7 +7,7 @@ import { site } from "@content/site";
 import { currentFestival } from "@content/festivals";
 import { TIER_SCRIPT, watchJank } from "./motion/tier";
 import { startSmoothScroll } from "./motion/smooth";
-import { SPLASH_CSS, SPLASH_HTML } from "./splash";
+import { SPLASH_CSS, splashHtml } from "./splash";
 import { Header } from "./components/Header";
 import { BottomBar } from "./components/BottomBar";
 import { Footer } from "./components/Footer";
@@ -26,6 +26,10 @@ export const links: LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  // The full "Unveiling" splash belongs to the home page; other pages get the short version. Fixed at first
+  // render so client-side navigation never changes (or replays) the splash markup.
+  const { pathname } = useLocation();
+  const variant = useRef<"full" | "mini">(pathname === "/" ? "full" : "mini").current;
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -43,7 +47,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <StartupImages />
       </head>
       <body>
-        <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: SPLASH_HTML }} />
+        <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: splashHtml(variant) }} />
         <a href="#main" className="sr-only z-[200] rounded-full bg-zari px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
           Skip to content
         </a>

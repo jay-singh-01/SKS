@@ -38,7 +38,7 @@ const height = (sel) => page.evaluate((sel) => document.querySelector(sel).offse
 const scenarios = {
   async splash() {
     await page.goto(BASE + "/", { waitUntil: "commit" });
-    await wait(7000);
+    await wait(10500);
   },
   async splashReturn() {
     await page.goto(BASE + "/", { waitUntil: "load" });

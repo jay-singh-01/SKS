@@ -8,7 +8,7 @@ export type Tier = "a" | "b" | "c";
 export const TIER_SCRIPT = `(function(){try{var d=document.documentElement,n=navigator,c=n.connection||{},m=n.deviceMemory||4,h=n.hardwareConcurrency||4,
 rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t='b';
 if(rm||c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')||(h<=4&&m<=3))t='c';else if(h>=6&&m>=6)t='a';
-d.dataset.tier=t;var s=sessionStorage.getItem('shobha.splash');d.dataset.splash=rm?'none':s?'return':'first';sessionStorage.setItem('shobha.splash','1');
+d.dataset.tier=t;var s=sessionStorage.getItem('shobha.splash');d.dataset.splash=rm?'none':s||t==='c'?'return':'first';sessionStorage.setItem('shobha.splash','1');
 if(matchMedia('(display-mode: standalone)').matches)d.dataset.standalone='';}catch(e){document.documentElement.dataset.tier='b';document.documentElement.dataset.splash='first'}})();`;
 
 export function getTier(): Tier {
