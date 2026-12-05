@@ -47,7 +47,7 @@ export function DrapeVideo({ slot, className = "", label, autoPlay = false }: { 
         ref={ref}
         className="h-full w-full object-cover"
         src={near ? `/video/${slot}.mp4` : undefined}
-        poster={`/video/${slot}.avif`}
+        poster={near ? `/video/${slot}.avif` : undefined}
         preload={near ? "metadata" : "none"}
         muted
         playsInline

@@ -20,6 +20,7 @@ export const en = {
   footer: { brands: "Brands we carry", visit: "Come feel the silk." },
   wa: {
     item: (name: string, weave: string, id: string) => `Namaste! I saw ${name} (${weave}, ref ${id}) on your website and would like to know more.`,
+    similar: (look: string) => `Namaste! I loved the "${look}" look on your website. Do you have sarees like this? When can I come and see them?`,
     general: (town: string) => `Namaste! I found Shobha Sarees, ${town} on your website and would like to know more.`,
     bridal: (date: string, town: string) => `Namaste! We're shopping for a wedding${date ? ` on ${date}` : ""}. Which day is best to visit Shobha Sarees, ${town}?`,
     trunk: (url: string) => `Look at the sarees I saved at Shobha Sarees: ${url}`,

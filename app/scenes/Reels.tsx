@@ -15,7 +15,7 @@ import { reels as authored, type Reel } from "@content/reels";
 import { DrapeVideo, videoSlots } from "~/components/DrapeVideo";
 
 // One shape for both kinds of reel: the owner's videos first, then catalogue stills.
-type ReelData = { key: string; title: string; weave?: string; stores: string[]; caption: string; ref: string; item?: CatalogueItem; video?: string };
+type ReelData = { key: string; title: string; weave?: string; stores: string[]; caption: string; ref: string; item?: CatalogueItem; video?: string; mood?: boolean };
 
 const VIDEO_REELS: ReelData[] = (() => {
   const slots = videoSlots();
@@ -23,7 +23,7 @@ const VIDEO_REELS: ReelData[] = (() => {
   const extra: Reel[] = slots.filter((s) => s.startsWith("drape-") && !listed.some((r) => r.video === s)).map((s, i) => ({ video: s, title: `Drape ${i + 1}` }));
   return [...listed, ...extra].map((r) => ({
     key: `v-${r.video}`, title: r.title, weave: r.weave, stores: r.stores ?? [],
-    caption: "Filmed in our showroom", ref: r.video, video: r.video,
+    caption: r.credit ?? "Filmed in our showroom", ref: r.video, video: r.video, mood: !!r.credit,
   }));
 })();
 
@@ -120,11 +120,11 @@ function ReelView({ reel, index, total }: { reel: ReelData; index: number; total
         <p className="kicker">{reel.weave ? `${weaveName(reel.weave)} · ` : ""}{String(index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}</p>
         <h3 className="display mt-2 text-[2.4rem] leading-[0.95]">{reel.title}</h3>
         <div className="mt-3 flex flex-wrap gap-2">
-          {stores.length ? stores.map((s) => <span key={s!.id} className="chip">{s!.town}</span>) : <span className="chip">{t.item.order}</span>}
+          {stores.length ? stores.map((s) => <span key={s!.id} className="chip">{s!.town}</span>) : !reel.mood && <span className="chip">{t.item.order}</span>}
         </div>
         <p className="mt-2 text-[0.7rem] text-ivory/60">{reel.caption}</p>
         <div className="mt-4">
-          <AskButton text={t.wa.item(reel.title, reel.weave ? weaveName(reel.weave) : "saree", reel.ref)} store={stores[0]} />
+          <AskButton text={reel.mood ? t.wa.similar(reel.title) : t.wa.item(reel.title, reel.weave ? weaveName(reel.weave) : "saree", reel.ref)} store={stores[0]} />
         </div>
       </div>
     </article>

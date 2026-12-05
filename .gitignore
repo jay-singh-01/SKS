@@ -16,3 +16,4 @@ public/manifest.webmanifest
 public/fonts/
 .lh/
 public/video/
+.cache/

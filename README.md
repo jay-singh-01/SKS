@@ -31,7 +31,7 @@ On an office network behind a proxy, run the import scripts with `NODE_USE_ENV_P
 
 - **Your photos:** see `docs/PHOTO_SHOT_LIST.md`. Drop files into `content/photos/` and rebuild.
 - **Dealer catalogues:** drop images or PDFs into `content/catalogues/<supplier-id>/`, or list page/image URLs in `content/catalogues/<supplier-id>/sources.txt`, then run `npm run import:catalogue`. Edit `content/catalogue.csv` to fix names, weaves or colours, mark `stores` (e.g. `nandyal;anantapur`), `availability` (`instore`/`order`) and `featured` (`yes`). Set `locked=yes` on a row and the import will never change it.
-- **Free-licence mood photos:** `npm run fetch:stock` (list in `scripts/fetch-stock.mjs`).
+- **Free-licence mood photos and films:** `npm run fetch:stock` and `npm run fetch:videos` (lists in `scripts/fetch-stock.mjs` and `scripts/fetch-videos.mjs`; credits in `content/stock/credits.json` and `content/videos/credits.json`).
 - Supplier permission: every supplier is `"permission": "pending"` in `content/suppliers.json` until the dealer says yes.
 
 ## Deploy

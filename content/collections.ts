@@ -170,7 +170,7 @@ export const collections: Collection[] = [
   },
   {
     slug: "jaipuri-prints", name: "Jaipuri Prints", region: "Jaipur, Rajasthan", kind: "category",
-    colours: ["#E8A317", "#C2185B", "#0F5E7A"], occasions: ["daily", "office"],
+    colours: ["#E8A317", "#C2185B", "#0F5E7A"], occasions: ["daily", "office"], cover: "fabric-market",
     story: {
       origin: "Rajasthan's block-printing and bandhani traditions, from Jaipur and around.",
       fabric: "Cotton, mulmul and light silks.",
@@ -225,7 +225,7 @@ export const collections: Collection[] = [
   },
   {
     slug: "readymades", name: "Readymades", region: "Ready to wear", kind: "category",
-    colours: ["#3E8E41", "#C2185B", "#F7F1E3"], occasions: ["daily", "office", "festival"], cover: "fabric-market",
+    colours: ["#3E8E41", "#C2185B", "#F7F1E3"], occasions: ["daily", "office", "festival"], cover: "market-street",
     story: {
       origin: "Kurtis, salwar sets and ready-to-wear outfits.",
       fabric: "Cotton, rayon, silk blends and georgette.",

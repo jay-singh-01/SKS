@@ -1,0 +1,51 @@
+[
+  {
+    "slot": "drape-1",
+    "title": "Saffron silk with a woven border",
+    "weave": "",
+    "source": "https://www.pexels.com/video/36423364/",
+    "licence": "Pexels License"
+  },
+  {
+    "slot": "drape-2",
+    "title": "Royal-blue silk with a zari border",
+    "weave": "",
+    "source": "https://www.pexels.com/video/38614361/",
+    "licence": "Pexels License"
+  },
+  {
+    "slot": "drape-3",
+    "title": "Teal silk on the temple steps",
+    "weave": "",
+    "source": "https://www.pexels.com/video/36419491/",
+    "licence": "Pexels License"
+  },
+  {
+    "slot": "drape-4",
+    "title": "Bridal green, chosen at the counter",
+    "weave": "bridal",
+    "source": "https://www.pexels.com/video/40080132/",
+    "licence": "Pexels License"
+  },
+  {
+    "slot": "drape-5",
+    "title": "Black designer drape",
+    "weave": "fancy-designer",
+    "source": "https://www.pexels.com/video/36520414/",
+    "licence": "Pexels License"
+  },
+  {
+    "slot": "drape-6",
+    "title": "Black and silver, styled",
+    "weave": "fancy-designer",
+    "source": "https://www.pexels.com/video/36520406/",
+    "licence": "Pexels License"
+  },
+  {
+    "slot": "drape-7",
+    "title": "Wedding day, in full silk",
+    "weave": "bridal",
+    "source": "https://www.pexels.com/video/40080131/",
+    "licence": "Pexels License"
+  }
+]

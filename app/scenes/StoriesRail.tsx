@@ -30,7 +30,11 @@ export function StoriesRail() {
               >
                 <span className={`rounded-full p-[2.5px] ${isSeen ? "bg-ivory/20" : "bg-[conic-gradient(from_200deg,#8a6a26,#e9cd84,#b3122e,#e9cd84,#8a6a26)]"}`}>
                   <span className="block rounded-full bg-ink p-[2.5px]">
-                    <Picture id={r.cover} sizes="80px" className="h-[66px] w-[66px] rounded-full" position="50% 25%" />
+                    {r.video ? (
+                      <img src={`/video/${r.video}.avif`} alt="" width={66} height={66} loading="lazy" className="h-[66px] w-[66px] rounded-full object-cover" />
+                    ) : (
+                      <Picture id={r.cover} sizes="80px" className="h-[66px] w-[66px] rounded-full" position="50% 25%" />
+                    )}
                   </span>
                 </span>
                 <span className={`w-full truncate text-center text-[0.72rem] ${isSeen ? "text-ivory-dim" : "text-ivory"}`}>{r.label}</span>

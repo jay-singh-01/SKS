@@ -4,9 +4,11 @@ import { stories as authored } from "@content/stories";
 import { stores } from "@content/stores";
 import { lifestyle, displayName, imageMeta, itemsForWeave, sareeOfTheDay, weaveName, type CatalogueItem } from "./images";
 import { supplierById } from "@content/suppliers";
+import { reels } from "@content/reels";
+import videos from "~/generated/videos.json";
 
-export type Frame = { image: string; caption: string; itemId?: string; storeId?: string; video?: string };
-export type Ring = { id: string; label: string; cover: string; frames: Frame[]; storeId?: string };
+export type Frame = { image: string; caption: string; itemId?: string; storeId?: string; video?: string; credit?: string };
+export type Ring = { id: string; label: string; cover: string; frames: Frame[]; storeId?: string; video?: string };
 
 const frameFor = (item: CatalogueItem, storeId?: string, town?: string): Frame => ({
   image: item.id,
@@ -36,6 +38,9 @@ export function buildRings(today = new Date()): Ring[] {
   }
   const bridal = ["bride-red-1", "bride-green", "bride-veil", "wedding-down"].filter((k) => imageMeta(k));
   if (bridal.length) rings.splice(1, 0, { id: "bridal", label: "Bridal", cover: bridal[0], frames: bridal.map((b) => ({ image: b, caption: "The wedding trunk is open. Plan a bridal visit." })) });
+  // Drapes in motion: the first few reels as a video story.
+  const clips = reels.filter((r) => r.video in videos).slice(0, 4);
+  if (clips.length) rings.splice(2, 0, { id: "drapes", label: "In motion", cover: "", video: clips[0].video, frames: clips.map((c) => ({ image: "", video: c.video, caption: c.title, credit: c.credit })) });
   const sotd = sareeOfTheDay(today);
   if (sotd) rings.unshift({ id: `sotd-${sotd.id}`, label: "Today's pick", cover: sotd.id, frames: [{ ...frameFor(sotd), caption: `Saree of the day: ${displayName(sotd)} · ${weaveName(sotd.weave)}` }] });
   return rings;

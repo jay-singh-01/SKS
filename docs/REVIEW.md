@@ -28,6 +28,6 @@ Captured with `node tests/shots.mjs` (390×844 and 360×800 mobile Chrome emulat
 ## Known gaps (honest)
 
 - The home page's Lighthouse performance score (60–73) is below the brief's 90 target. What remains is the first layout of a very long page plus about 150 KB of essential JS (mostly React) competing with the hero image on simulated Slow 4G. The next lever is editorial: a shorter home page that links out to deeper pages.
-- No real drape videos yet. The video pipeline and playback are built and tested with a sample clip; reels show catalogue stills until the owner adds clips.
+- Drape reels use 7 free-licence Pexels mood films, clearly credited. Clips shot in the showrooms will be more persuasive; drop them into `content/videos/`.
 - Native-speaker review of all Telugu/Kannada words is pending (list in `DECISIONS.md`).
 - Not yet tested on a physical phone, iPhone Safari, Opera or UC Browser; only Chromium emulation here.

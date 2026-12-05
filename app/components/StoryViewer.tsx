@@ -123,8 +123,9 @@ export default function StoryViewer({ rings, start, onClose }: { rings: Ring[]; 
         {item && <p className="kicker">{weaveName(item.weave)}</p>}
         <p className="display mt-2 text-3xl leading-tight">{item ? displayName(item) : frame.caption}</p>
         {item && <p className="mt-1 text-sm text-ivory/75">{frame.caption.split(" · ").slice(1).join(" · ")}</p>}
+        {frame.credit && <p className="mt-1 text-xs text-ivory/60">{frame.credit}</p>}
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <AskButton store={store} text={item ? t.wa.item(displayName(item), weaveName(item.weave), item.id) : t.wa.general(store?.town ?? "")} small />
+          <AskButton store={store} text={item ? t.wa.item(displayName(item), weaveName(item.weave), item.id) : frame.credit ? t.wa.similar(frame.caption) : t.wa.general(store?.town ?? "")} small />
           {store && (
             <a className="btn btn-ghost min-h-10 px-3.5 text-[0.8rem]" href={directionsUrl(store)} target="_blank" rel="noopener">
               <IconDirections size={16} /> {store.town}
