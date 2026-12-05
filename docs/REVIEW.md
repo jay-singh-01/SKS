@@ -25,6 +25,17 @@ Captured with `node tests/shots.mjs` (390×844 and 360×800 mobile Chrome emulat
 8. Home TBT (Lighthouse simulated) 4.4 s → 1.2 s: GSAP replaced by CSS scroll timelines, Suspense-split hydration, `content-visibility` on offscreen scenes.
 9. Lazy hydration of below-the-fold scenes; real-throttling TBT 940 → 530 ms. Prerender no longer streams hidden chunks: all content is plain HTML.
 
+10. Full QA pass with screen recordings, frame extraction and an interaction script (`tests/record.mjs`, `tests/interact.mjs`, `tests/pages.mjs`). Fixed:
+    - the splash being covered by a view-transition snapshot
+    - full-bleed photos and videos sizing to the photo instead of the screen (stories, reels)
+    - colour dial snapping back after a drag; dial hidden behind the bottom bar
+    - tap-to-skip leaving the hero without its headline for 5 s
+    - desktop hero cropped to a face (now an editorial split)
+    - the zari thread slashing diagonally across content
+    - loom cards too small; trunk animating too late
+    - long weave titles cut off; italic descenders clipped
+    - supplier codes in names; identical store cards
+
 ## Known gaps (honest)
 
 - The home page's Lighthouse performance score (60–73) is below the brief's 90 target. What remains is the first layout of a very long page plus about 150 KB of essential JS (mostly React) competing with the hero image on simulated Slow 4G. The next lever is editorial: a shorter home page that links out to deeper pages.

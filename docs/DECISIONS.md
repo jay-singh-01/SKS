@@ -29,6 +29,10 @@ Every choice made while building, with the reason. Defaults from `Brief.md` sect
 | No blur placeholders; dominant colour only | Blur data URIs added about 20 KB to the initial bundle. The dominant colour plus a 300 ms fade looks just as good. |
 | PDFs extracted with `pdftoppm` if installed | Keeps the import script dependency-free; otherwise PDFs are logged as needing Poppler. |
 
+| Loading screen about 5 s on the first visit, 2 s on reload | The owner asked for it (the brief had 1.6 s). Still CSS-only, tap-to-skip (skipping brings the headline in immediately), and the page keeps loading underneath. |
+| Page wipe only on real page changes | Suspense reveals (lazy scenes hydrating) were triggering the view transition, drawing a snapshot over the splash for about a second on first load. |
+| Each store card has its own silk colour | Five identical maroon cards blurred together on `/stores`. |
+
 ## Tech and performance
 
 | Decision | Why |

@@ -6,11 +6,14 @@ import { Picture } from "./Picture";
 import { Supergraphic } from "./Supergraphic";
 import { Monogram } from "./Monogram";
 
+// Each store gets its own silk colour, so the five read as distinct places.
+const TONE: Record<string, string> = { raichur: "#5A0F1E", adoni: "#0F4A60", kurnool: "#2F6B33", nandyal: "#8E1026", anantapur: "#3E1F5C" };
+
 export function StoreArt({ store, className = "", priority }: { store: Store; className?: string; priority?: boolean }) {
   const photo = `store-${store.id}`;
   if (imageMeta(photo)) return <Picture id={photo} className={className} sizes="(min-width: 768px) 50vw, 100vw" priority={priority} />;
   return (
-    <div className={`relative overflow-hidden bg-maroon ${className}`} aria-hidden="true">
+    <div className={`relative overflow-hidden ${className}`} style={{ backgroundColor: TONE[store.id] ?? "#5A0F1E" }} aria-hidden="true">
       <div className="checks absolute inset-0 opacity-60" />
       <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_80%_0%,rgb(201_164_76/0.35),transparent_60%)]" />
       <div className="absolute inset-3 rounded-xl border border-zari/60" />
