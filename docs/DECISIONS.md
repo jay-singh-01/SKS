@@ -37,6 +37,8 @@ Every choice made while building, with the reason. Defaults from `Brief.md` sect
 | Supergraphic script words shaped with HarfBuzz into **SVG files painted through a CSS mask** | Correct Telugu/Kannada conjuncts, no font download, no JS payload (inline paths were 21 KB of JS). |
 | Fraunces and Anek Latin subset to the characters used (`scripts/fonts.mjs`) | Initial fonts went from 124 KB to 82 KB, inside the 120 KB budget. |
 | Button shimmer, foil and grain are transform-only; grain animates on tier A only | Background-position animations repainted every frame (829 ms of paint at 4× CPU on the store page; now 134 ms). |
+| **Lazy hydration** of below-the-fold home scenes (`app/lib/lazyScene.ts`) | Each scene is prerendered in full, but its code is downloaded and hydrated only when it comes within a screen of view. React keeps the prerendered HTML in place meanwhile (dehydrated Suspense boundary). |
+| `app/entry.server.tsx`: always `onAllReady` with `progressiveChunkSize` = max | The site is only ever prerendered. Without this, React 19 streams large Suspense boundaries as hidden chunks revealed by inline scripts; now all content is plain HTML that works without JavaScript. |
 | Each home scene wrapped in its own `<Suspense>` | React hydrates them as separate units and yields in between, which broke a 480 ms hydration task into small ones. |
 | `content-visibility: auto` on below-the-fold scenes | Cut the first style and layout task from 1.1 s to about 0.45 s (4× CPU). |
 | Tier C users get the Weave Lens too (instead of a tap-to-zoom dialog) | It's a cheap, non-animated overlay that works the same on low-end phones. |

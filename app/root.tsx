@@ -15,6 +15,7 @@ import { Sheets } from "./components/Sheets";
 import { NavThread, ScrollThread } from "./components/Progress";
 import { PullToRefresh } from "./components/PullToRefresh";
 import { setAccent } from "./lib/state";
+import { markHydrated } from "./lib/lazyScene";
 import type { Route } from "./+types/root";
 
 export const links: LinksFunction = () => [
@@ -59,6 +60,7 @@ export default function App() {
   const bare = matches.some((m) => (m.handle as { bare?: boolean } | undefined)?.bare);
 
   useEffect(() => {
+    markHydrated();
     const f = currentFestival();
     if (f) setAccent(f.accent);
     watchJank();

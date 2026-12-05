@@ -5,15 +5,22 @@ import { imageMeta } from "~/lib/images";
 import { jsonLd, seo, SITE_URL } from "~/lib/seo";
 import { Hero } from "~/scenes/Hero";
 import { StoriesRail } from "~/scenes/StoriesRail";
-import { ThreadMap } from "~/scenes/ThreadMap";
-import { Loom } from "~/scenes/Loom";
-import { Reels } from "~/scenes/Reels";
-import { Play } from "~/scenes/Play";
-import { BridalTrunk } from "~/scenes/BridalTrunk";
-import { FindYourSaree } from "~/scenes/FindYourSaree";
-import { FestivalEdit, Knot, VisitCTA, ZariThread } from "~/scenes/Finale";
+import { ZariThread } from "~/scenes/Finale";
+import { lazyScene } from "~/lib/lazyScene";
 import { TempleBorder } from "~/components/Ornaments";
 import type { Route } from "./+types/home";
+
+// Below-the-fold scenes: prerendered in full (entry.server waits for every lazy scene), hydrated in the
+// browser only when they come within a screen of view.
+const ThreadMap = lazyScene("h-map", () => import("~/scenes/ThreadMap").then((m) => m.ThreadMap));
+const Loom = lazyScene("h-loom", () => import("~/scenes/Loom").then((m) => m.Loom));
+const Reels = lazyScene("h-reels", () => import("~/scenes/Reels").then((m) => m.Reels));
+const Play = lazyScene("h-play", () => import("~/scenes/Play").then((m) => m.Play));
+const BridalTrunk = lazyScene("h-bridal", () => import("~/scenes/BridalTrunk").then((m) => m.BridalTrunk));
+const FindYourSaree = lazyScene("h-find", () => import("~/scenes/FindYourSaree").then((m) => m.FindYourSaree));
+const FestivalEdit = lazyScene("h-fest", () => import("~/scenes/Finale").then((m) => m.FestivalEdit));
+const VisitCTA = lazyScene("h-visit", () => import("~/scenes/Finale").then((m) => m.VisitCTA));
+const Knot = lazyScene("h-knot", () => import("~/scenes/Finale").then((m) => m.Knot));
 
 export const meta: Route.MetaFunction = () => [
   ...seo({
@@ -54,21 +61,25 @@ export default function Home() {
       <Hero />
       <Scene><StoriesRail /></Scene>
       <TempleBorder className="bg-ink" />
-      <Scene><ThreadMap /></Scene>
-      <Scene><Loom /></Scene>
-      <Scene><Reels /></Scene>
-      <Scene><Play /></Scene>
-      <Scene><BridalTrunk /></Scene>
-      <Scene><FindYourSaree /></Scene>
-      <Scene><FestivalEdit /></Scene>
-      <Scene><VisitCTA /></Scene>
-      <Scene><Knot /></Scene>
+      <Scene id="h-map"><ThreadMap /></Scene>
+      <Scene id="h-loom"><Loom /></Scene>
+      <Scene id="h-reels"><Reels /></Scene>
+      <Scene id="h-play"><Play /></Scene>
+      <Scene id="h-bridal"><BridalTrunk /></Scene>
+      <Scene id="h-find"><FindYourSaree /></Scene>
+      <Scene id="h-fest"><FestivalEdit /></Scene>
+      <Scene id="h-visit"><VisitCTA /></Scene>
+      <Scene id="h-knot"><Knot /></Scene>
     </div>
   );
 }
 
-// Each scene is its own Suspense boundary, so React hydrates them as separate units and yields in between
-// (no single long hydration task on mid-range phones).
-function Scene({ children }: { children: ReactNode }) {
-  return <Suspense fallback={null}>{children}</Suspense>;
+// Each scene is its own Suspense boundary inside a stable anchor element: React hydrates them separately,
+// and lazy scenes keep their prerendered HTML until they are needed.
+function Scene({ id, children }: { id?: string; children: ReactNode }) {
+  return (
+    <div id={id}>
+      <Suspense fallback={null}>{children}</Suspense>
+    </div>
+  );
 }

@@ -11,7 +11,7 @@ Captured with `node tests/shots.mjs` (390×844 and 360×800 mobile Chrome emulat
 | Creativity | 9 | Thread map that draws itself, shuttle loom, colour dial with haptics, Weave Lens, wedding trunk, Saree Swipe, WhatsApp share card. |
 | Content | 8 | 45 real catalogue sarees from four brands + honest craft notes for 20 weaves; only facts from the content files. Owner photos and stories will lift this further. |
 | Mobile | 8.5 | Designed at 360–390 px first; native scrolling; sticky stages instead of scroll-jacking; safe areas. |
-| Performance | 8 | Initial JS 151–165 KB gz (budget 180), hero 104 KB, fonts 82 KB, CLS ≤ 0.035. Lighthouse mobile (simulated): store page 98, collections 82, home 73 (TBT 1.2 s: the home page is nine cinematic scenes; tier-A WebGL runs during the test). |
+| Performance | 8 | Initial JS 152–155 KB gz (budget 180), hero 51 KB at 768 w (104 KB at 1080 w), fonts 82 KB, CLS ≤ 0.035. Lighthouse mobile: store page 98, collections 82; home 65–73 simulated (noisy between runs), 60 with real DevTools throttling (TBT 530 ms; FCP and LCP bound by Slow 4G bandwidth). |
 
 ## Fixes made during review
 
@@ -23,10 +23,11 @@ Captured with `node tests/shots.mjs` (390×844 and 360×800 mobile Chrome emulat
 6. Initial JS 251 → 161 KB: Motion only in lazy chunks, supergraphics as SVG masks, slim image manifest.
 7. Paint at 4× CPU on the store page 829 → 134 ms: composited button shimmer, foil and grain.
 8. Home TBT (Lighthouse simulated) 4.4 s → 1.2 s: GSAP replaced by CSS scroll timelines, Suspense-split hydration, `content-visibility` on offscreen scenes.
+9. Lazy hydration of below-the-fold scenes; real-throttling TBT 940 → 530 ms. Prerender no longer streams hidden chunks: all content is plain HTML.
 
 ## Known gaps (honest)
 
-- Home performance score is 73, below the brief's 90 target. The next levers are: lazy-hydrating the below-fold scenes, or splitting the long home page into a shorter home plus deeper pages.
+- The home page's Lighthouse performance score (60–73) is below the brief's 90 target. What remains is the first layout of a very long page plus about 150 KB of essential JS (mostly React) competing with the hero image on simulated Slow 4G. The next lever is editorial: a shorter home page that links out to deeper pages.
 - No real drape videos yet; reels use catalogue stills.
 - Native-speaker review of all Telugu/Kannada words is pending (list in `DECISIONS.md`).
 - Not yet tested on a physical phone, iPhone Safari, Opera or UC Browser; only Chromium emulation here.
