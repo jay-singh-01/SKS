@@ -520,3 +520,6 @@ html[data-tier="c"] .reel-play { animation: none; }
 @keyframes step-in { from { opacity: 0; transform: translateX(48px); } }
 .unfold { transform-origin: top center; animation: unfold 800ms var(--ease-silk) both; animation-delay: calc(150ms + var(--i) * 350ms); }
 @keyframes unfold { from { opacity: 0; transform: perspective(800px) rotateX(-80deg) translateY(30px); } }
+/* Static (tier C, reduced motion, no scroll timelines): show the trunk already open. */
+html[data-tier="c"] .trunk-lid { transform: rotate(-24deg) translate(-30px, -60px); }
+@supports not (animation-timeline: view()) { .trunk-lid { transform: rotate(-24deg) translate(-30px, -60px); } }
