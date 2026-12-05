@@ -15,7 +15,7 @@ export function PageHead({ kicker, title, intro, word, children }: { kicker: str
       )}
       <p className="kicker hero-fade relative [--base:0s] [--d:0]">{kicker}</p>
       <h1 className="display relative mt-3 text-[clamp(3rem,15vw,7.5rem)]">
-        <span className="block overflow-hidden pb-[0.05em]">
+        <span className="-mb-[0.1em] block overflow-hidden pb-[0.16em]">
           <span className="hero-line block [--base:0.05s] [--d:0]">{title}</span>
         </span>
       </h1>

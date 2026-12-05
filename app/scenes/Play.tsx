@@ -21,6 +21,7 @@ export function Play() {
   const [angle, setAngle] = useState(0);
   const [dragging, setDragging] = useState(false);
   const drag = useRef<{ x: number; a: number } | null>(null);
+  const moved = useRef(false);
   const fam = families[index];
   const items = (fam.id === "all" ? catalogue : catalogue.filter((i) => i.colours.includes(fam.id))).slice(0, 8);
 
@@ -63,9 +64,9 @@ export function Play() {
       </div>
 
       {/* The dial */}
-      <div className="sticky bottom-0 z-10 mt-6 h-[170px] select-none overflow-hidden [touch-action:pan-y]">
+      <div className="sticky bottom-0 z-10 mt-6 h-[230px] select-none overflow-hidden [touch-action:pan-y]">
         <div className="absolute inset-x-0 bottom-0 h-full bg-[linear-gradient(180deg,transparent,#120b08_55%)]" />
-        <p className="absolute inset-x-0 bottom-[118px] text-center text-sm font-semibold tracking-wide" aria-live="polite">
+        <p className="absolute inset-x-0 top-[22px] text-center text-sm font-semibold tracking-wide" aria-live="polite">
           {fam.label}
         </p>
         <div className="absolute left-1/2 top-[64px] h-0 w-0">
@@ -89,10 +90,12 @@ export function Play() {
           onPointerDown={(e) => {
             (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
             drag.current = { x: e.clientX, a: angle };
+            moved.current = false;
             setDragging(true);
           }}
           onPointerMove={(e) => {
             if (!drag.current) return;
+            if (Math.abs(e.clientX - drag.current.x) > 6) moved.current = true;
             const a = Math.max(-(families.length - 1) * STEP - 10, Math.min(10, drag.current.a + (e.clientX - drag.current.x) * 0.35));
             setAngle(a);
             const i = Math.max(0, Math.min(families.length - 1, Math.round(-a / STEP)));
@@ -115,7 +118,11 @@ export function Play() {
               key={f.id}
               tabIndex={-1}
               aria-hidden="true"
-              onClick={() => (setAngle(-i * STEP), choose(i))}
+              onClick={() => {
+                if (moved.current) return; // the end of a drag, not a tap
+                setAngle(-i * STEP);
+                choose(i);
+              }}
               className="absolute left-1/2 top-0 h-12 w-12 origin-[24px_260px]"
               style={{ transform: `translateX(-50%) rotate(${i * STEP}deg)` }}
             >

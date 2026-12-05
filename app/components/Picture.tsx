@@ -22,7 +22,7 @@ export function Picture({ id, alt, sizes = "100vw", className = "", imgClassName
   const [loaded, setLoaded] = useState(false);
   if (!meta) {
     return (
-      <div className={`relative overflow-hidden ${className}`} style={style}>
+      <div className={`${/(absolute|fixed)/.test(className) ? "" : "relative "}overflow-hidden ${className}`} style={style}>
         <SilkSwatch colours={fallbackColours ?? ["#5A0F1E", "#0F5E7A", "#C9A44C"]} label={import.meta.env.DEV ? id : undefined} />
       </div>
     );
@@ -31,10 +31,10 @@ export function Picture({ id, alt, sizes = "100vw", className = "", imgClassName
   const mid = meta.widths.find((w) => w >= 768) ?? meta.widths.at(-1);
   return (
     <div
-      className={`relative overflow-hidden ${className}`}
+      className={`overflow-hidden ${className}`}
       style={{ backgroundColor: meta.color, ...style }}
     >
-      <picture>
+      <picture className="contents">
         <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
         <source type="image/webp" srcSet={set("webp")} sizes={sizes} />
         <img

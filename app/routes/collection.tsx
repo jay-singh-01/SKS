@@ -53,8 +53,8 @@ export default function CollectionPage({ params }: Route.ComponentProps) {
         <div className="absolute inset-x-0 bottom-0 px-5 pb-8">
           <p className="kicker">{c.region}</p>
           {c.script && <p className="mt-1 text-xl text-zari-text">{c.script}</p>}
-          <h1 className="display mt-1 text-[clamp(3rem,15vw,8rem)]">
-            <span className="block overflow-hidden pb-[0.05em]"><span className="hero-line block [--base:0.1s] [--d:0]">{c.name}</span></span>
+          <h1 className="display mt-1 text-[clamp(2.6rem,11.5vw,8rem)] [overflow-wrap:anywhere]">
+            <span className="-mb-[0.1em] block overflow-hidden pb-[0.16em]"><span className="hero-line block [--base:0.1s] [--d:0]">{c.name}</span></span>
           </h1>
           <div className="mt-3 flex gap-1.5" aria-hidden="true">
             {c.colours.map((col) => (

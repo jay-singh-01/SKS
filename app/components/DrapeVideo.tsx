@@ -42,7 +42,7 @@ export function DrapeVideo({ slot, className = "", label, autoPlay = false }: { 
 
   if (!meta) return null;
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ backgroundColor: meta.color }}>
+    <div className={`${className.includes("absolute") ? "" : "relative "}overflow-hidden ${className}`} style={{ backgroundColor: meta.color }}>
       <video
         ref={ref}
         className="h-full w-full object-cover"

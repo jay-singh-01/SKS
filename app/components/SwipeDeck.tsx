@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, LazyMotion, domMax, m, useMotionValue, useTransform, type PanInfo } from "motion/react";
-import { catalogue, displayName, weaveName, itemCaption, type CatalogueItem } from "~/lib/images";
+import { catalogue, lifestyle, displayName, weaveName, itemCaption, type CatalogueItem } from "~/lib/images";
 import { addToTrunk, orderedStores, useTrunk } from "~/lib/state";
 import { askLink, share } from "~/lib/links";
 import { haptic } from "~/lib/haptics";
@@ -27,7 +27,9 @@ function shuffle<T>(a: T[], seed: number) {
 export function SwipeDeck({ limit, onExhausted }: { limit?: number; onExhausted?: () => void }) {
   const [round, setRound] = useState(1);
   const deck: Card[] = useMemo(() => {
-    const items = shuffle(catalogue, round * 7919).slice(0, limit ?? catalogue.length);
+    // Lifestyle photography first (studio mannequin shots after), so the deck opens beautifully.
+    const pool = limit ? lifestyle() : [...shuffle(lifestyle(), round * 7919), ...shuffle(catalogue.filter((i) => i.supplier === "ksic"), round)];
+    const items = (limit ? shuffle(pool, round * 7919) : pool).slice(0, limit ?? pool.length);
     const out: Card[] = [];
     items.forEach((item, i) => {
       out.push({ kind: "item", item });

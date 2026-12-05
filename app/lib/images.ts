@@ -43,7 +43,11 @@ export function displayName(item: CatalogueItem) {
     return `${kind} · ${ref}`;
   }
   const brand = supplierById(item.supplier)?.name.split(" ")[0] ?? "";
-  const n = item.name.replace(new RegExp(`^(${brand}\\s*)+`, "i"), "").replace(/\s+/g, " ").trim();
+  const n = item.name
+    .replace(new RegExp(`^(${brand}\\s*)+`, "i"), "")
+    .replace(/\s*\([^)]*[*#][^)]*\)/g, "") // supplier codes like "(SS*)"
+    .replace(/\s+/g, " ")
+    .trim();
   return n.charAt(0).toUpperCase() + n.slice(1);
 }
 

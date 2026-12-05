@@ -55,11 +55,11 @@ export function Loom() {
         </div>
         <ul ref={track} className="loom-track rail relative mt-6 flex w-max gap-4 px-5">
           {LOOM.map((c, i) => (
-            <li key={c.slug} className="loom-card w-[64vw] max-w-[320px] shrink-0 [scroll-snap-align:center]">
+            <li key={c.slug} className="loom-card w-[74vw] max-w-[360px] shrink-0 [scroll-snap-align:center]">
               <Link to={`/collections/${c.slug}`} className="group block" prefetch="viewport">
                 <div className="relative">
                   <ViewTransition name={`weave-${c.slug}`}>
-                    <Picture id={coverFor(c)} sizes="(min-width: 640px) 320px, 64vw" className="aspect-[3/4] rounded-[22px] ring-1 ring-zari/25" fallbackColours={c.colours} />
+                    <Picture id={coverFor(c)} sizes="(min-width: 640px) 360px, 74vw" className="aspect-[3/4.2] max-h-[58svh] rounded-[22px] ring-1 ring-zari/25" fallbackColours={c.colours} />
                   </ViewTransition>
                   <div className="absolute inset-0 rounded-[22px] bg-[linear-gradient(180deg,transparent_45%,rgb(18_11_8/0.9))]" />
                   <span className="absolute left-3 top-3 rounded-full bg-ink/60 px-2.5 py-1 text-[0.7rem] tracking-widest text-zari-text backdrop-blur">
@@ -70,7 +70,7 @@ export function Loom() {
                   ))}
                   <div className="absolute inset-x-4 bottom-4">
                     {c.script && <p className="text-sm text-zari-text">{c.script}</p>}
-                    <h3 className="display text-[2rem] leading-[0.95]">{c.name}</h3>
+                    <h3 className="display text-[2.3rem] leading-[0.95]">{c.name}</h3>
                     <p className="mt-1 text-xs text-ivory/70">{c.region}</p>
                   </div>
                 </div>
@@ -86,6 +86,12 @@ export function Loom() {
             </Link>
           </li>
         </ul>
+        <div className="relative mx-5 mt-6 flex items-center gap-3" aria-hidden="true">
+          <span className="h-px flex-1 overflow-hidden bg-zari/20">
+            <span className="loom-progress block h-full origin-left bg-zari" />
+          </span>
+          <span className="text-xs tracking-[0.2em] text-zari-text">{String(LOOM.length).padStart(2, "0")} WEAVES · TAP ONE</span>
+        </div>
       </div>
     </section>
   );

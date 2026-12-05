@@ -395,6 +395,7 @@
 .hero { --base: 0.2s; }
 html[data-splash="first"] .hero { --base: 4.85s; }
 html[data-splash="return"] .hero { --base: 1.55s; }
+html[data-splash="skipped"] .hero { --base: 0.15s; }
 .hero-img { animation: kenburns 2.8s var(--ease-silk) both, drift 24s 2.8s ease-in-out infinite; }
 html[data-tier="c"] .hero-img { animation: kenburns 2.8s var(--ease-silk) both; }
 .hero-line { animation: rise 1.05s var(--ease-silk) both; animation-delay: calc(var(--base) + var(--d) * 95ms); }
@@ -444,6 +445,9 @@ html[data-tier="c"] .map-stage { position: relative; height: auto; min-height: 1
   .loom-stage { position: relative; height: auto; padding: 5rem 0 3rem; }
   .loom-track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; }
 }
+@supports (animation-timeline: view()) {
+  html:not([data-tier="c"]) .loom-progress { transform: scaleX(0); animation: grow-x linear both; animation-timeline: --loom; animation-range: contain 0% contain 100%; }
+}
 @keyframes loom-shuttle { to { transform: translateX(calc(-100% + 100vw)); } }
 .loom-card { transform: skewX(calc(var(--v) * 1deg)) rotate(calc(var(--v) * 0.25deg)); }
 .loom-warp {
@@ -490,8 +494,8 @@ html[data-tier="c"] .reel-play { animation: none; }
 .is-shimmer .foil::after { animation: none; transform: translate(calc(var(--tx) * 30%), calc(var(--ty) * 30%)); transition: transform 120ms linear; }
 @keyframes foil-slow { from { transform: translate(-30%, -30%); } to { transform: translate(30%, 30%); } }
 @supports (animation-timeline: view()) {
-  html:not([data-tier="c"]) .trunk-lid { animation: lid-open linear both; animation-timeline: --trunk; animation-range: entry 40% cover 45%; }
-  html:not([data-tier="c"]) .trunk-drape { animation: drape-rise linear both; animation-timeline: --trunk; animation-range: entry calc(55% + var(--i) * 6%) cover calc(55% + var(--i) * 4%); }
+  html:not([data-tier="c"]) .trunk-lid { animation: lid-open linear both; animation-timeline: --trunk; animation-range: entry 15% cover 30%; }
+  html:not([data-tier="c"]) .trunk-drape { animation: drape-rise linear both; animation-timeline: --trunk; animation-range: entry calc(25% + var(--i) * 8%) cover calc(28% + var(--i) * 5%); }
 }
 @keyframes lid-open { from { transform: rotate(0deg); } to { transform: rotate(-24deg) translate(-30px, -60px); } }
 @keyframes drape-rise {

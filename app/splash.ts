@@ -57,7 +57,7 @@ html[data-splash=return] #splash .fade{animation:sp-out .3s 1.3s ease-in forward
 html[data-splash=return] #splash .l{animation:sp-l .6s 1.4s cubic-bezier(.65,0,.35,1) forwards}
 html[data-splash=return] #splash .r{animation:sp-r .6s 1.4s cubic-bezier(.65,0,.35,1) forwards}
 html[data-splash=return] #splash{animation:sp-off 0s 2s forwards}
-#splash.skip-now{animation:sp-gone .3s ease-in forwards!important}
+html[data-splash=skipped] #splash,#splash.skip-now{display:block;animation:sp-gone .3s ease-in forwards!important}
 @keyframes sp-draw{to{stroke-dashoffset:0}}
 @keyframes sp-in{to{opacity:1}}
 @keyframes sp-out{to{opacity:0;transform:scale(.97)}}
@@ -74,4 +74,4 @@ html[data-splash=return] #splash{animation:sp-off 0s 2s forwards}
 @media (prefers-reduced-motion:reduce){#splash{display:none!important}}
 `;
 
-export const SPLASH_HTML = `<div id="splash" aria-hidden="true" onclick="this.classList.add('skip-now')"><div class="p l"></div><div class="p r"></div><div class="fade"><div class="warp"></div><div class="c"><svg viewBox="0 0 100 100"><path class="t" pathLength="1" d="M-140 92H14${ARCH_PATH.slice(6)}"/><path d="M22 92V46C22 27 35 16 50 16s28 11 28 30v46" class="t" pathLength="1" stroke-width="1" opacity=".55"/><path class="t s" pathLength="1" stroke-width="3.4" d="${S_PATH}"/></svg><div class="wm">SHOBHA SAREES</div><div class="sg"></div><div class="tw">${TOWNS.map((t) => `<span>${t.toUpperCase()}</span>`).join("")}</div></div><div class="bar"><i></i></div><div class="skip">TAP TO SKIP</div></div></div>`;
+export const SPLASH_HTML = `<div id="splash" aria-hidden="true" onclick="document.documentElement.dataset.splash='skipped'"><div class="p l"></div><div class="p r"></div><div class="fade"><div class="warp"></div><div class="c"><svg viewBox="0 0 100 100"><path class="t" pathLength="1" d="M-140 92H14${ARCH_PATH.slice(6)}"/><path d="M22 92V46C22 27 35 16 50 16s28 11 28 30v46" class="t" pathLength="1" stroke-width="1" opacity=".55"/><path class="t s" pathLength="1" stroke-width="3.4" d="${S_PATH}"/></svg><div class="wm">SHOBHA SAREES</div><div class="sg"></div><div class="tw">${TOWNS.map((t) => `<span>${t.toUpperCase()}</span>`).join("")}</div></div><div class="bar"><i></i></div><div class="skip">TAP TO SKIP</div></div></div>`;

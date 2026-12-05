@@ -54,7 +54,7 @@ const scenarios = {
   },
   async map() {
     await page.goto(BASE + "/", { waitUntil: "load" });
-    await page.evaluate(() => document.getElementById("splash")?.classList.add("skip-now"));
+    await page.evaluate(() => document.getElementById("splash")?.click());
     const y = await top("#stores");
     await scrollTo(y - H);
     await wait(800);
@@ -65,7 +65,7 @@ const scenarios = {
   },
   async loom() {
     await page.goto(BASE + "/", { waitUntil: "load" });
-    await page.evaluate(() => document.getElementById("splash")?.classList.add("skip-now"));
+    await page.evaluate(() => document.getElementById("splash")?.click());
     const y = await top("#loom");
     await scrollTo(y - H / 2);
     await wait(900);
@@ -74,7 +74,7 @@ const scenarios = {
   },
   async scroll() {
     await page.goto(BASE + "/", { waitUntil: "load" });
-    await page.evaluate(() => document.getElementById("splash")?.classList.add("skip-now"));
+    await page.evaluate(() => document.getElementById("splash")?.click());
     await wait(600);
     const total = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
     await smoothScroll(total, 30000);

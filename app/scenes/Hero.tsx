@@ -30,7 +30,7 @@ export function Hero() {
   const lines = ["Five towns.", "One family", "of silk."];
   return (
     <section className="hero relative h-[100svh] min-h-[560px] overflow-hidden bg-ink" aria-labelledby="hero-title">
-      <div className="hero-media absolute inset-0 origin-top">
+      <div className="hero-media absolute inset-0 origin-top lg:left-[44%]">
         <Picture id="hero" priority sizes="100vw" className="absolute inset-0" imgClassName="hero-img" position="50% 22%" alt="A woman wearing a purple silk saree with a broad gold zari border" />
         {gl && (
           <Suspense fallback={null}>
@@ -38,26 +38,26 @@ export function Hero() {
           </Suspense>
         )}
         <div className="sheen absolute inset-0 opacity-70" aria-hidden="true" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_11_8/0.55)_0%,transparent_22%,transparent_45%,rgb(18_11_8/0.7)_72%,#120b08_100%)]" aria-hidden="true" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_11_8/0.55)_0%,transparent_22%,transparent_45%,rgb(18_11_8/0.7)_72%,#120b08_100%)] lg:bg-[linear-gradient(90deg,#120b08_0%,rgb(18_11_8/0.6)_14%,transparent_40%),linear-gradient(180deg,rgb(18_11_8/0.5)_0%,transparent_20%)]" aria-hidden="true" />
       </div>
 
       {/* Cycling script word: పట్టు → ರೇಷ್ಮೆ → Silk */}
-      <div className="hero-word pointer-events-none absolute inset-x-0 top-[13%] h-[22vh] text-ivory/[0.13]" aria-hidden="true">
+      <div className="hero-word pointer-events-none absolute inset-x-0 top-[13%] h-[22vh] text-ivory/[0.13] lg:inset-x-auto lg:left-0 lg:top-auto lg:bottom-[4%] lg:h-[24vh] lg:w-[44%] lg:text-ivory/[0.07]" aria-hidden="true">
         <Supergraphic word="pattu" className="hero-cycle absolute left-1/2 h-full -translate-x-1/2 [--i:0]" />
         <Supergraphic word="reshme" className="hero-cycle absolute left-1/2 h-full -translate-x-1/2 [--i:1]" />
         <span className="hero-cycle display absolute inset-x-0 text-center text-[22vh] italic leading-none [--i:2]">Silk</span>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 px-5 pb-[calc(2rem+var(--safe-bottom))]">
+      <div className="absolute inset-x-0 bottom-0 px-5 pb-[calc(2rem+var(--safe-bottom))] lg:bottom-auto lg:right-auto lg:top-1/2 lg:w-[50%] lg:-translate-y-1/2 lg:px-16 lg:pb-0">
         {festival && (
           <p className="hero-fade mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/60 bg-ink/50 px-3 py-1.5 text-xs tracking-wide text-ivory backdrop-blur [--d:0]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" /> {festival.name} · {festival.line}
           </p>
         )}
         <p className="kicker hero-fade [--d:1]">{t.hero.kicker}</p>
-        <h1 id="hero-title" className="display mt-3 text-[clamp(3.4rem,17vw,9rem)] text-ivory">
+        <h1 id="hero-title" className="display mt-3 text-[clamp(3.4rem,17vw,9rem)] text-ivory lg:text-[clamp(4rem,6.4vw,7.25rem)]">
           {lines.map((l, i) => (
-            <span key={l} className="block overflow-hidden pb-[0.06em]">
+            <span key={l} className="-mb-[0.1em] block overflow-hidden pb-[0.16em]">
               <span className={`hero-line block ${i === 1 ? "italic text-zari-text" : ""}`} style={{ ["--d" as string]: i }}>
                 {l}
               </span>

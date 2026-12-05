@@ -113,7 +113,7 @@ export function ZariThread() {
     <svg className="zari-thread pointer-events-none absolute inset-y-0 left-0 z-[1] h-full w-full" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
       <path
         pathLength={1}
-        d="M6 0 C2 60 10 90 6 140 S1 230 8 300 S96 340 94 420 S4 470 6 540 S10 640 5 700 S95 760 93 820 S10 900 50 1000"
+        d="M4 0 C2 50 7 90 4 140 S1 230 6 300 S2 380 5 440 S7 520 3 600 S1 680 6 760 S2 860 5 930 S4 980 4 1000"
         fill="none"
         stroke="#C9A44C"
         strokeWidth="1.4"
