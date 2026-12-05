@@ -1,5 +1,5 @@
-import { Suspense, ViewTransition, useEffect } from "react";
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useMatches, type LinksFunction } from "react-router";
+import { Suspense, ViewTransition, useEffect, useRef } from "react";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useLocation, useMatches, type LinksFunction } from "react-router";
 import "@fontsource-variable/anek-telugu";
 import "@fontsource-variable/anek-kannada";
 import "./styles/app.css";
@@ -58,6 +58,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   const matches = useMatches();
   const bare = matches.some((m) => (m.handle as { bare?: boolean } | undefined)?.bare);
+  // The pallu wipe plays only when the page actually changes. Suspense reveals (lazy scenes hydrating)
+  // would otherwise trigger it too, drawing a transition snapshot over the splash on first load.
+  const { pathname } = useLocation();
+  const committedPath = useRef(pathname);
+  const pageChange = committedPath.current !== pathname;
+  useEffect(() => {
+    committedPath.current = pathname;
+  }, [pathname]);
 
   useEffect(() => {
     markHydrated();
@@ -91,7 +99,7 @@ export default function App() {
       <ScrollThread />
       <NavThread />
       {!bare && <Header />}
-      <ViewTransition default="pallu">
+      <ViewTransition default={pageChange ? "pallu" : "none"}>
         <main id="main">
           <Outlet />
         </main>

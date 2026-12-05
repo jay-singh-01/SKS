@@ -393,7 +393,8 @@
 
 /* ---------- S1 Hero choreography (CSS only, starts on first render) ---------- */
 .hero { --base: 0.2s; }
-html[data-splash="first"] .hero { --base: 1.35s; }
+html[data-splash="first"] .hero { --base: 4.85s; }
+html[data-splash="return"] .hero { --base: 1.55s; }
 .hero-img { animation: kenburns 2.8s var(--ease-silk) both, drift 24s 2.8s ease-in-out infinite; }
 html[data-tier="c"] .hero-img { animation: kenburns 2.8s var(--ease-silk) both; }
 .hero-line { animation: rise 1.05s var(--ease-silk) both; animation-delay: calc(var(--base) + var(--d) * 95ms); }
