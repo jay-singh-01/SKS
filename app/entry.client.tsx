@@ -14,7 +14,7 @@ function whenSplashAllows(): Promise<void> {
       clearTimeout(timer);
       resolve();
     };
-    const timer = setTimeout(done, Math.max(0, 4300 - performance.now()));
+    const timer = setTimeout(done, Math.max(0, 3300 - performance.now()));
     const obs = new MutationObserver(() => html.dataset.splash !== "first" && done());
     obs.observe(html, { attributes: true, attributeFilter: ["data-splash"] });
   });
