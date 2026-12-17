@@ -74,7 +74,7 @@ export function SwipeDeck({ limit, onExhausted }: { limit?: number; onExhausted?
         <button className="grid h-16 w-16 place-items-center rounded-full border border-ivory/25 bg-ink-2 text-ivory/80 active:scale-90 transition-transform" aria-label="Skip" onClick={() => advance("left")}>
           <IconClose size={26} />
         </button>
-        <button className="grid h-14 w-14 place-items-center rounded-full bg-[#1f8f4e] text-white active:scale-90 transition-transform" aria-label={t.item.ask} onClick={() => advance("up")}>
+        <button className="grid h-14 w-14 place-items-center rounded-full bg-[#177a42] text-white active:scale-90 transition-transform" aria-label={t.item.ask} onClick={() => advance("up")}>
           <IconWhatsApp size={24} />
         </button>
         <button className="grid h-16 w-16 place-items-center rounded-full bg-zari text-ink active:scale-90 transition-transform" aria-label={t.item.heart} onClick={() => advance("right")}>

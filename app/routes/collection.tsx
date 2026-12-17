@@ -19,7 +19,7 @@ export const meta: Route.MetaFunction = ({ params }) => {
   const c = collectionBySlug(params.slug);
   if (!c) return [{ title: "Not found" }];
   return [
-    ...seo({ title: `${c.name} sarees · ${site.brandName}`, description: `${c.story.origin} See ${c.name} pieces and ask about them at your nearest Shobha store.`, path: `/collections/${c.slug}`, image: `/og/collection-${c.slug}.jpg` }),
+    ...seo({ title: `${!/sarees?$|lehenga|dress|readymade|kids|wear$|bridal/i.test(c.name) ? `${c.name} sarees` : c.name} · ${site.brandName}`, description: `${c.story.origin} See ${c.name} pieces and ask about them at your nearest Shobha store.`, path: `/collections/${c.slug}`, image: `/og/collection-${c.slug}.jpg` }),
     jsonLd(breadcrumbs([["Collections", "/collections"], [c.name, `/collections/${c.slug}`]])),
   ];
 };

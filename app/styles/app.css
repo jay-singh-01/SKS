@@ -33,6 +33,7 @@
 }
 
 :root {
+  --field: #22051b;
   --accent: #e8b64a;
   --dur-micro: 150ms;
   --dur-ui: 260ms;
@@ -146,7 +147,7 @@
     border-color: color-mix(in oklab, var(--color-maroon) 50%, transparent);
   }
   .btn-wa {
-    background: #1f8f4e;
+    background: #177a42;
     color: white;
   }
   .chip {
@@ -667,4 +668,28 @@ html[data-tier="c"] .trunk-lid { transform: rotate(-24deg) translate(-30px, -60p
 
 @media (prefers-reduced-motion: reduce) {
   .box-letter, .box-arch-window, .box-arch-frame, .foil-text, .zari-ribbon, .zari-track, .box-hero .hero-line { animation: none !important; }
+}
+
+/* Silk fields: each home scene is a different saree on the shelf. --field is the ground colour that inner fades use. */
+.field { background-color: var(--field); background-image: radial-gradient(110% 55% at 50% 0%, var(--field-glow), transparent 65%), linear-gradient(180deg, transparent 60%, rgb(0 0 0 / 0.25)); }
+.field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 5px);
+  mix-blend-mode: overlay;
+}
+.field-rani { --field: #3e0730; --field-glow: rgb(200 16 107 / 0.35); }
+.field-parrot { --field: #063d29; --field-glow: rgb(20 163 100 / 0.45); }
+.field-peacock { --field: #05303c; --field-glow: rgb(10 122 143 / 0.5); }
+
+/* Inner page titles: the italic words are foil-stamped, like the name on the box */
+.page-head h1 em {
+  background: linear-gradient(100deg, #c48a1c, #ffe9a8 40%, #f3c55a 55%, #c48a1c 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-inline-end: 0.06em;
 }

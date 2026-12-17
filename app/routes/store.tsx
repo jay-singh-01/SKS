@@ -23,7 +23,7 @@ export const meta: Route.MetaFunction = ({ params }) => {
   const local = s.carries.slice(0, 3).map((c) => collections.find((x) => x.slug === c)?.name).filter(Boolean).join(", ");
   return [
     ...seo({
-      title: `${site.brandName}, ${s.town} · ${s.signageName}${s.id === "nandyal" ? " on Byrmal Street" : ""}`,
+      title: `${site.brandName}, ${s.town}${s.signageName.toLowerCase() !== site.brandName.toLowerCase() ? ` · ${s.signageName}` : ""}${s.id === "nandyal" ? " on Byrmal Street" : ""}`,
       description: `${s.signageName}, ${s.address}. ${local ? `${local} and more. ` : ""}Directions, hours and contact for our ${s.town} showroom.`,
       path: `/stores/${s.id}`,
       image: `/og/store-${s.id}.jpg`,

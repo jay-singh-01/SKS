@@ -33,8 +33,7 @@ export function ThreadMap() {
       <div className="map-stage sticky top-0 flex h-[100svh] flex-col overflow-hidden px-5 pt-20">
         <Numeral className="pointer-events-none absolute -right-4 bottom-[18%] text-[46vw] opacity-30 sm:text-[22rem]">05</Numeral>
         <div className="relative">
-          <p className="kicker">Five showrooms</p>
-          <h2 id="map-title" className="display mt-2 text-[clamp(2.4rem,11vw,5rem)]">
+          <h2 id="map-title" className="display text-[clamp(2.75rem,12.5vw,6rem)]">
             The thread that <em className="text-zari-text">connects</em> us
           </h2>
         </div>

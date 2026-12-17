@@ -42,7 +42,6 @@ export function BridalTrunk({ standalone = false }: { standalone?: boolean }) {
         <Supergraphic word="pelli" className="h-[26vh]" />
       </div>
       <div className="relative px-5 pt-20">
-        <p className="kicker !text-zari-text">Bridal</p>
         {standalone ? (
           <h1 id="bridal-title" className="display mt-2 text-[clamp(3rem,14vw,7rem)]">The wedding <em className="text-zari-text">trunk</em></h1>
         ) : (

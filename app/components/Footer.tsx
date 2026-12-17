@@ -30,7 +30,7 @@ export function BrandsRibbon({ className = "" }: { className?: string }) {
 export function Footer() {
   const social = Object.entries(site.social).filter(([, v]) => v);
   return (
-    <footer className="relative bg-ink pb-[calc(6.5rem+var(--safe-bottom))] pt-6 [content-visibility:auto] [contain-intrinsic-size:auto_1400px]">
+    <footer className="field field-rani relative pb-[calc(6.5rem+var(--safe-bottom))] pt-6 [content-visibility:auto] [contain-intrinsic-size:auto_1400px]">
       <TempleBorder />
       <div className="px-5 pt-10">
         <p className="kicker">{t.footer.brands}</p>

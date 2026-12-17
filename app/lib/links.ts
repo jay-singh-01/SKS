@@ -25,7 +25,10 @@ export function displayPhone(e164: string) {
 export function askLink(preferred: Store | undefined, ordered: Store[], text: string): { kind: "wa" | "tel" | "dir"; href: string; store: Store } {
   const list = preferred ? [preferred, ...ordered.filter((s) => s.id !== preferred.id)] : ordered;
   const wa = list.find((s) => s.whatsapp);
-  if (wa) return { kind: "wa", href: waUrl(wa.whatsapp, text), store: wa };
+  // When the store being asked about has no WhatsApp yet, another store answers; the message says which store it is about.
+  if (wa) return { kind: "wa", href: waUrl(wa.whatsapp, preferred && wa.id !== preferred.id ? `${text}
+
+(I’m asking about the ${preferred.town} store.)` : text), store: wa };
   const tel = list.find((s) => s.phone);
   if (tel) return { kind: "tel", href: telUrl(tel), store: tel };
   return { kind: "dir", href: directionsUrl(list[0]), store: list[0] };

@@ -30,7 +30,7 @@ export function FestivalEdit() {
           {f ? `${f.name} edit` : "This season"}
         </p>
         {f?.script && <p className="mt-1 text-lg text-ivory/60" lang="te">{f.script}</p>}
-        <h2 id="fest-title" className="display mt-2 text-[clamp(2.4rem,11vw,5rem)]">{theme.line}</h2>
+        <h2 id="fest-title" className="display text-[clamp(2.75rem,12.5vw,6rem)]">{theme.line}</h2>
         {days !== null && days >= 0 && (
           <p className="mt-3 inline-flex items-baseline gap-2 rounded-full border border-ivory/20 px-4 py-2 text-sm">
             <span className="display text-2xl text-zari-text">{days}</span> {days === 1 ? "day" : "days"} to {f!.name}
@@ -63,8 +63,7 @@ export function VisitCTA() {
     <section className="cv ivory-page relative overflow-hidden pb-16 pt-20" aria-labelledby="visit-title">
       <TempleBorder tone="maroon" className="absolute inset-x-0 top-0" />
       <div className="px-5">
-        <p className="kicker">Visit us</p>
-        <h2 id="visit-title" className="display mt-2 text-[clamp(3rem,15vw,7.5rem)]">
+        <h2 id="visit-title" className="display text-[clamp(3rem,15vw,6rem)]">
           {t.footer.visit.split(" ").slice(0, 2).join(" ")} <em className="text-maroon">{t.footer.visit.split(" ").slice(2).join(" ")}</em>
         </h2>
         <p className="mt-3 max-w-sm text-ink/70">Photos can't show the weight of real zari. Five showrooms are waiting to unfold it for you.</p>

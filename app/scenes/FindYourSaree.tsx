@@ -19,15 +19,13 @@ export function FindYourSaree() {
   return (
     <section className="cv ivory-page relative overflow-hidden pb-20 pt-20" aria-labelledby="quiz-title" id="find">
       <div className="px-5">
-        <p className="kicker">Find your saree</p>
-        <h2 id="quiz-title" className="display mt-2 text-[clamp(2.4rem,11vw,5rem)]">
+        <h2 id="quiz-title" className="display text-[clamp(2.75rem,12.5vw,6rem)]">
           Three taps to <em className="text-maroon">your match</em>
         </h2>
       </div>
       <Quiz />
       <div className="mt-20 px-5">
-        <p className="kicker">Saree Swipe</p>
-        <h2 className="display mt-2 text-[clamp(2.2rem,10vw,4.5rem)]">
+        <h2 className="display text-[clamp(2.5rem,11vw,5.25rem)]">
           Swipe right on <em className="text-maroon">silk</em>
         </h2>
         <p className="mt-2 text-sm text-ink/70">Swipe right to save · left to skip · tap WhatsApp to ask</p>

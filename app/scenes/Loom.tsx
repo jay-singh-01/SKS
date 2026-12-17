@@ -44,12 +44,11 @@ export function Loom() {
   }, []);
 
   return (
-    <section ref={section} className="cv-loom loom relative bg-ink-2" aria-labelledby="loom-title" id="loom">
+    <section ref={section} className="cv-loom loom field field-parrot relative" aria-labelledby="loom-title" id="loom">
       <div className="loom-stage sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden [--v:0]">
         <div className="loom-warp pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative px-5">
-          <p className="kicker">The loom · {LOOM.length} weaves</p>
-          <h2 id="loom-title" className="display mt-2 text-[clamp(2.4rem,11vw,5rem)]">
+          <h2 id="loom-title" className="display text-[clamp(2.75rem,12.5vw,6rem)]">
             Every weave <em className="text-zari-text">has a story</em>
           </h2>
         </div>
@@ -61,7 +60,7 @@ export function Loom() {
                   <ViewTransition name={`weave-${c.slug}`}>
                     <Picture id={coverFor(c)} sizes="(min-width: 640px) 360px, 74vw" className="aspect-[3/4.2] max-h-[58svh] rounded-[22px] ring-1 ring-zari/25" fallbackColours={c.colours} />
                   </ViewTransition>
-                  <div className="absolute inset-0 rounded-[22px] bg-[linear-gradient(180deg,transparent_45%,rgb(34_5_27/0.9))]" />
+                  <div className="absolute inset-0 rounded-[22px] bg-[linear-gradient(180deg,transparent_45%,rgb(2_30_19/0.9))]" />
                   <span className="absolute left-3 top-3 rounded-full bg-ink/60 px-2.5 py-1 text-[0.7rem] tracking-widest text-zari-text backdrop-blur">
                     {String(i + 1).padStart(2, "0")}
                   </span>

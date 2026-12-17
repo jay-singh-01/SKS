@@ -26,7 +26,7 @@ export default function Stores() {
           <IconCompass size={18} /> Nearest to me
         </button>
       </PageHead>
-      <ul className="grid gap-10 px-5 pb-20 md:grid-cols-2">
+      <ul className="mt-10 grid gap-10 px-5 pb-20 md:grid-cols-2">
         {list.map((s, i) => (
           <li key={s.id} className="reveal">
             <Link to={`/stores/${s.id}`} className="group block">

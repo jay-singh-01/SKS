@@ -6,7 +6,7 @@ import path from "node:path";
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter()],
   define: {
-    __SITE_URL__: JSON.stringify(process.env.SITE_URL ?? "http://localhost:5173"),
+    __SITE_URL__: JSON.stringify(process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:5173")),
   },
   build: {
     rolldownOptions: {

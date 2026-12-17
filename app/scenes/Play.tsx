@@ -38,14 +38,13 @@ export function Play() {
   };
 
   return (
-    <section className="cv relative overflow-hidden bg-ink pb-8 pt-20" aria-labelledby="play-title" id="play">
+    <section className="cv field field-peacock relative overflow-hidden pb-8 pt-20" aria-labelledby="play-title" id="play">
       <div className="pointer-events-none absolute -left-10 top-24 h-40 w-[120%] text-ivory/[0.05]" aria-hidden="true">
         <Supergraphic word="rangu" className="h-full" />
       </div>
       <div className="relative px-5">
-        <p className="kicker">Play with silk</p>
-        <h2 id="play-title" className="display mt-2 text-[clamp(2.4rem,11vw,5rem)]">
-          Spin the <em style={{ color: "var(--accent)" }} className="transition-colors duration-500">colour</em>
+        <h2 id="play-title" className="display text-[clamp(2.75rem,12.5vw,6rem)]">
+          Spin the <em style={{ color: "color-mix(in oklab, var(--accent) 45%, white)" }} className="transition-colors duration-500">colour</em>
         </h2>
         <p className="mt-2 max-w-sm text-sm text-ivory-dim">Turn the dial to find your colour. Press and hold any saree to see the zari up close.</p>
       </div>
@@ -65,7 +64,7 @@ export function Play() {
 
       {/* The dial */}
       <div className="sticky bottom-0 z-10 mt-6 h-[230px] select-none overflow-hidden [touch-action:pan-y]">
-        <div className="absolute inset-x-0 bottom-0 h-full bg-[linear-gradient(180deg,transparent,#22051b_55%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-full bg-[linear-gradient(180deg,transparent,var(--field)_55%)]" />
         <p className="absolute inset-x-0 top-[22px] text-center text-sm font-semibold tracking-wide" aria-live="polite">
           {fam.label}
         </p>

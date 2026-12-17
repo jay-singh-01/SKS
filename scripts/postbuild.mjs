@@ -4,7 +4,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const OUT = "build/client";
-const SITE_URL = (process.env.SITE_URL ?? "http://localhost:5173").replace(/\/$/, "");
+// On Vercel, the production domain is used unless SITE_URL is set.
+const SITE_URL =(process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:5173")).replace(/\/$/, "");
 
 async function walk(dir) {
   const out = [];

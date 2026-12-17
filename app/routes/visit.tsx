@@ -44,7 +44,7 @@ export default function Visit() {
         </button>
         {status === "denied" && <p className="relative mt-2 text-sm text-ivory-dim">{t.store.locationDenied}</p>}
       </PageHead>
-      {festival && <p className="mx-5 mb-6 rounded-2xl border border-zari/30 p-4 text-sm">It's {festival.name} season: weekends get busy, so weekday mornings are the calmest time to browse.</p>}
+      {festival && <p className="mx-5 mb-6 rounded-2xl border border-zari/30 p-4 text-sm">It's {festival.name.replace(/ season$/i, "").replace(/^Wedding$/, "wedding")} season: weekends get busy, so weekday mornings are the calmest time to browse.</p>}
       <ol className="space-y-6 px-5 pb-12">
         {list.map((s, i) => (
           <li key={s.id} className="reveal rounded-3xl border border-ivory/10 bg-ink-2 p-5">

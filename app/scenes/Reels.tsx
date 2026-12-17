@@ -48,8 +48,7 @@ export function Reels() {
   return (
     <section className="cv relative bg-ink" aria-labelledby="reels-title" id="reels">
       <div className="px-5 pb-6 pt-20">
-        <p className="kicker">Drape reels</p>
-        <h2 id="reels-title" className="display mt-2 text-[clamp(2.4rem,11vw,5rem)]">
+        <h2 id="reels-title" className="display text-[clamp(2.75rem,12.5vw,6rem)]">
           See it <em className="text-zari-text">move</em>
         </h2>
         <p className="mt-2 text-sm text-ivory-dim">Swipe up through the reels. Double-tap to save.</p>

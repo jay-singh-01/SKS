@@ -34,7 +34,7 @@ export function StoreActions({ store, compact = false }: { store: Store; compact
 export function AskButton({ text, store, className = "", small = false }: { text: string; store?: Store; className?: string; small?: boolean }) {
   useLocation(); // re-render when the nearest store becomes known
   const link = askLink(store, orderedStores(), text);
-  const label = link.kind === "wa" ? t.item.ask : link.kind === "tel" ? `Call ${link.store.town}` : `Directions to ${link.store.town}`;
+  const label = link.kind === "wa" ? (store && link.store.id !== store.id ? `WhatsApp ${link.store.town}` : t.item.ask) : link.kind === "tel" ? `Call ${link.store.town}` : `Directions to ${link.store.town}`;
   const Icon = link.kind === "wa" ? IconWhatsApp : link.kind === "tel" ? IconPhone : IconDirections;
   return (
     <a
