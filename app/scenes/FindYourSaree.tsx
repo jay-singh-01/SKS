@@ -30,7 +30,7 @@ export function FindYourSaree() {
         <h2 className="display mt-2 text-[clamp(2.2rem,10vw,4.5rem)]">
           Swipe right on <em className="text-maroon">silk</em>
         </h2>
-        <p className="mt-2 text-sm text-ink/70">Right to save · left to skip · up to ask on WhatsApp</p>
+        <p className="mt-2 text-sm text-ink/70">Swipe right to save · left to skip · tap WhatsApp to ask</p>
         <div className="mt-6 rounded-[32px] bg-ink p-4 pb-6 text-ivory">
           <Suspense fallback={<div className="mx-auto aspect-[3/4.3] w-full max-w-[420px] rounded-[28px] bg-ink-2" />}>
             <SwipeDeck limit={3} />

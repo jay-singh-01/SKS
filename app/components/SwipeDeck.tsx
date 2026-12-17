@@ -1,4 +1,5 @@
-// Saree Swipe: a card stack. Swipe right to save, left to skip, up to ask on WhatsApp.
+// Saree Swipe: a card stack. Swipe right to save, left to skip; the WhatsApp button asks about the saree.
+// Cards drag horizontally only, so scrolling the page over a card never triggers an action.
 // Buttons do the same for accessibility. Every 10 cards, a "your trunk so far" card (part of the deck, not a pop-up).
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
@@ -95,17 +96,17 @@ function SwipeCard({ card, depth, onSwipe, exitDir }: { card: Card; depth: numbe
   const onEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x > 110 || info.velocity.x > 700) onSwipe("right");
     else if (info.offset.x < -110 || info.velocity.x < -700) onSwipe("left");
-    else if (info.offset.y < -130 || info.velocity.y < -800) onSwipe("up");
   };
   return (
     <m.div
-      className="absolute inset-0 touch-none overflow-hidden rounded-[28px] bg-ink-2 shadow-[0_24px_60px_rgb(0_0_0/0.55)] ring-1 ring-zari/30"
+      className="absolute inset-0 touch-pan-y overflow-hidden rounded-[28px] bg-ink-2 shadow-[0_24px_60px_rgb(0_0_0/0.55)] ring-1 ring-zari/30"
       style={{ x, y, rotate, zIndex: 10 - depth }}
       initial={{ scale: 0.9, y: 30, opacity: 0 }}
       animate={{ scale: 1 - depth * 0.05, y: depth * 16, opacity: depth > 1 ? 0.6 : 1 }}
       exit={{ x: exitDir.x, y: exitDir.y, opacity: 0, transition: { duration: 0.35 } }}
       transition={spring.card}
-      drag={top}
+      drag={top ? "x" : false}
+      dragDirectionLock
       dragSnapToOrigin
       dragElastic={0.9}
       onDragEnd={onEnd}

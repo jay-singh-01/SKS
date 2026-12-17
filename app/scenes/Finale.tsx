@@ -36,9 +36,9 @@ export function FestivalEdit() {
             <span className="display text-2xl text-zari-text">{days}</span> {days === 1 ? "day" : "days"} to {f!.name}
           </p>
         )}
-        <Link to={`/collections/${col.slug}`} className="group mt-8 block overflow-hidden rounded-[28px] ring-1 ring-zari/30">
+        <Link to={`/collections/${col.slug}`} className="unpack group mt-8 block overflow-hidden rounded-[28px] ring-1 ring-zari/30">
           <div className="relative">
-            <Picture id={coverFor(col)} sizes="100vw" className="reveal-scale aspect-[4/5] sm:aspect-[16/9]" fallbackColours={col.colours} />
+            <Picture id={coverFor(col)} sizes="100vw" className="aspect-[4/5] sm:aspect-[16/9]" imgClassName="unpack-img" fallbackColours={col.colours} />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgb(18_11_8/0.9))]" />
             <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
               <div>

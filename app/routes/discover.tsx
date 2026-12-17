@@ -25,7 +25,7 @@ export default function Discover() {
           {trunk.length > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-zari px-1 text-[0.7rem] font-bold text-ink">{trunk.length}</span>}
         </Link>
       </div>
-      <p className="relative mt-2 text-center text-xs text-ivory-dim">Right to save · left to skip · up to ask on WhatsApp</p>
+      <p className="relative mt-2 text-center text-xs text-ivory-dim">Swipe right to save · left to skip · tap WhatsApp to ask</p>
       <div className="relative mt-5 flex flex-1 flex-col justify-center">
         <Suspense fallback={<div className="mx-auto aspect-[3/4.3] w-full max-w-[420px] rounded-[28px] bg-ink-2" />}>
           <SwipeDeck />
