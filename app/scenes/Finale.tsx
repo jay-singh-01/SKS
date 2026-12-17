@@ -39,7 +39,7 @@ export function FestivalEdit() {
         <Link to={`/collections/${col.slug}`} className="unpack group mt-8 block overflow-hidden rounded-[28px] ring-1 ring-zari/30">
           <div className="relative">
             <Picture id={coverFor(col)} sizes="100vw" className="aspect-[4/5] sm:aspect-[16/9]" imgClassName="unpack-img" fallbackColours={col.colours} />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgb(18_11_8/0.9))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgb(34_5_27/0.9))]" />
             <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
               <div>
                 <p className="kicker">Featured</p>

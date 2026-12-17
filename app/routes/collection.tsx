@@ -49,7 +49,7 @@ export default function CollectionPage({ params }: Route.ComponentProps) {
         <ViewTransition name={`weave-${c.slug}`}>
           <Picture id={coverFor(c)} priority sizes="100vw" className="h-[78svh] min-h-[480px] w-full" fallbackColours={c.colours} />
         </ViewTransition>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_11_8/0.45),transparent_30%,rgb(18_11_8/0.96))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(34_5_27/0.45),transparent_30%,rgb(34_5_27/0.96))]" />
         <div className="absolute inset-x-0 bottom-0 px-5 pb-8">
           <p className="kicker">{c.region}</p>
           {c.script && <p className="mt-1 text-xl text-zari-text">{c.script}</p>}

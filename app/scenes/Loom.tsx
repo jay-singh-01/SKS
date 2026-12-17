@@ -61,7 +61,7 @@ export function Loom() {
                   <ViewTransition name={`weave-${c.slug}`}>
                     <Picture id={coverFor(c)} sizes="(min-width: 640px) 360px, 74vw" className="aspect-[3/4.2] max-h-[58svh] rounded-[22px] ring-1 ring-zari/25" fallbackColours={c.colours} />
                   </ViewTransition>
-                  <div className="absolute inset-0 rounded-[22px] bg-[linear-gradient(180deg,transparent_45%,rgb(18_11_8/0.9))]" />
+                  <div className="absolute inset-0 rounded-[22px] bg-[linear-gradient(180deg,transparent_45%,rgb(34_5_27/0.9))]" />
                   <span className="absolute left-3 top-3 rounded-full bg-ink/60 px-2.5 py-1 text-[0.7rem] tracking-widest text-zari-text backdrop-blur">
                     {String(i + 1).padStart(2, "0")}
                   </span>

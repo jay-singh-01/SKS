@@ -114,7 +114,7 @@ function SwipeCard({ card, depth, onSwipe, exitDir }: { card: Card; depth: numbe
       {card.kind === "item" ? (
         <>
           <Picture id={card.item.id} sizes="420px" className="absolute inset-0" position="50% 25%" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgb(18_11_8/0.92))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgb(34_5_27/0.92))]" />
           <m.span style={{ opacity: like }} className="absolute left-5 top-6 -rotate-12 rounded-lg border-[3px] border-zari px-3 py-1 text-2xl font-black tracking-wider text-zari">SAVE</m.span>
           <m.span style={{ opacity: nope }} className="absolute right-5 top-6 rotate-12 rounded-lg border-[3px] border-ivory/70 px-3 py-1 text-2xl font-black tracking-wider text-ivory/80">SKIP</m.span>
           <div className="absolute inset-x-5 bottom-5">

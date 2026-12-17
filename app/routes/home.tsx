@@ -3,11 +3,10 @@ import { site } from "@content/site";
 import { stores } from "@content/stores";
 import { imageMeta } from "~/lib/images";
 import { jsonLd, seo, SITE_URL } from "~/lib/seo";
-import { Hero } from "~/scenes/Hero";
+import { Hero, ZariRibbon } from "~/scenes/Hero";
 import { StoriesRail } from "~/scenes/StoriesRail";
 import { ZariThread } from "~/scenes/Finale";
 import { lazyScene } from "~/lib/lazyScene";
-import { TempleBorder } from "~/components/Ornaments";
 import type { Route } from "./+types/home";
 
 // Below-the-fold scenes: prerendered in full (entry.server waits for every lazy scene), hydrated in the
@@ -60,11 +59,12 @@ export default function Home() {
       <ZariThread />
       <Hero />
       <Scene><StoriesRail /></Scene>
-      <TempleBorder className="bg-ink" />
+      <ZariRibbon reverse className="relative" words={stores.map((s) => s.town)} />
       <Scene id="h-map"><ThreadMap /></Scene>
       <Scene id="h-loom"><Loom /></Scene>
       <Scene id="h-reels"><Reels /></Scene>
       <Scene id="h-play"><Play /></Scene>
+      <ZariRibbon className="relative" words={["Pattu", "Zari", "Korvai", "Pallu", "Kuttu", "Butta", "Temple border"]} />
       <Scene id="h-bridal"><BridalTrunk /></Scene>
       <Scene id="h-find"><FindYourSaree /></Scene>
       <Scene id="h-fest"><FestivalEdit /></Scene>

@@ -65,7 +65,7 @@ export function Play() {
 
       {/* The dial */}
       <div className="sticky bottom-0 z-10 mt-6 h-[230px] select-none overflow-hidden [touch-action:pan-y]">
-        <div className="absolute inset-x-0 bottom-0 h-full bg-[linear-gradient(180deg,transparent,#120b08_55%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-full bg-[linear-gradient(180deg,transparent,#22051b_55%)]" />
         <p className="absolute inset-x-0 top-[22px] text-center text-sm font-semibold tracking-wide" aria-live="polite">
           {fam.label}
         </p>

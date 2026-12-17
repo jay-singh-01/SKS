@@ -106,7 +106,7 @@ function ReelView({ reel, index, total }: { reel: ReelData; index: number; total
           <div className={`sheen absolute inset-0 transition-opacity duration-700 ${active ? "opacity-100" : "opacity-0"}`} />
         </>
       )}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(18_11_8/0.35),transparent_25%,transparent_50%,rgb(18_11_8/0.92))]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(34_5_27/0.35),transparent_25%,transparent_50%,rgb(34_5_27/0.92))]" />
       {burst > 0 && (
         <span key={burst} className="pointer-events-none absolute left-1/2 top-1/2 h-24 w-24 text-[#ff4d6d] [animation:heart-pop_700ms_var(--ease-silk)_forwards]">
           <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full drop-shadow-[0_0_20px_rgb(255_77_109/0.7)]"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.5 3.6 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.3 0 5.5 3 4.2 6.3C19.5 15.4 12 20 12 20z" /></svg>

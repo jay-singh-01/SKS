@@ -1,6 +1,6 @@
 // node scripts/splash-assets.mjs (part of npm run build)
 // Builds the assets for the "Woven Name" splash into app/generated/splash.json:
-//   word:   "Shobha" (Fraunces italic) and "SAREES" (Fraunces) as outlines, so the splash shows the
+//   word:   "Shobha" (Bodoni Moda italic) and "SAREES" (Bodoni Moda) as outlines, so the splash shows the
 //           brand typeface before any font has loaded
 import fs from "node:fs/promises";
 import * as hb from "harfbuzzjs";
@@ -8,7 +8,7 @@ import * as hb from "harfbuzzjs";
 async function word(text, file, size, wght) {
   const face = new hb.Face(new hb.Blob(await fs.readFile(file)));
   const font = new hb.Font(face);
-  font.setVariations([new hb.Variation("wght", wght), new hb.Variation("opsz", 144)]);
+  font.setVariations([new hb.Variation("wght", wght), new hb.Variation("opsz", 96)]);
   const buf = new hb.Buffer();
   buf.addText(text);
   buf.guessSegmentProperties();
@@ -26,8 +26,8 @@ async function word(text, file, size, wght) {
 }
 
 const out = {
-  shobha: await word("Shobha", "scripts/fonts/Fraunces-Italic.ttf", 120, 420),
-  sarees: await word("SAREES", "scripts/fonts/Fraunces.ttf", 28, 500),
+  shobha: await word("Shobha", "scripts/fonts/BodoniModa-Italic.ttf", 120, 500),
+  sarees: await word("SAREES", "scripts/fonts/BodoniModa.ttf", 28, 600),
 };
 await fs.mkdir("app/generated", { recursive: true });
 await fs.writeFile("app/generated/splash.json", JSON.stringify(out));

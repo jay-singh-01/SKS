@@ -1,7 +1,7 @@
 // node scripts/assets.mjs (part of npm run build)
 // Generates brand assets into public/: favicon, PWA icons (incl. maskable), iOS startup images,
 // the web manifest, and a 1200×630 Open Graph image for the home page, every store and every collection.
-// Text is shaped with HarfBuzz into outlines (Fraunces), so it renders identically on any build machine.
+// Text is shaped with HarfBuzz into outlines (Bodoni Moda), so it renders identically on any build machine.
 import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -19,14 +19,14 @@ async function font(file, wght) {
   if (!fonts[key]) {
     const face = new hb.Face(new hb.Blob(await fs.readFile(file)));
     const f = new hb.Font(face);
-    f.setVariations([new hb.Variation("wght", wght), new hb.Variation("opsz", 144)]);
+    f.setVariations([new hb.Variation("wght", wght), new hb.Variation("opsz", 96)]);
     fonts[key] = { f, upem: face.upem };
   }
   return fonts[key];
 }
 /** Returns { svg, width } for text at a pixel size, baseline at y=0. */
 async function textPath(text, size, { italic = false, wght = 380 } = {}) {
-  const { f, upem } = await font(`scripts/fonts/Fraunces${italic ? "-Italic" : ""}.ttf`, wght);
+  const { f, upem } = await font(`scripts/fonts/BodoniModa${italic ? "-Italic" : ""}.ttf`, wght);
   const buf = new hb.Buffer();
   buf.addText(text);
   buf.guessSegmentProperties();

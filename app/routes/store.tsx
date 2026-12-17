@@ -45,7 +45,7 @@ export default function StorePage({ params }: Route.ComponentProps) {
     <>
       <header className="relative">
         <StoreArt store={s} priority className="h-[72svh] min-h-[460px] w-full" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_11_8/0.4),transparent_30%,rgb(18_11_8/0.95))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(34_5_27/0.4),transparent_30%,rgb(34_5_27/0.95))]" />
         <div className="absolute inset-x-0 bottom-0 px-5 pb-8">
           <p className="kicker">{s.state}</p>
           <h1 className="display mt-2 text-[clamp(3.6rem,18vw,9rem)]">

@@ -33,8 +33,8 @@ function cover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, 
 
 export async function drawTrunkCard(ids: string[], url: string, storeLine: string): Promise<Blob | null> {
   await Promise.all([
-    document.fonts.load('400 120px "Fraunces Variable"'),
-    document.fonts.load('italic 400 120px "Fraunces Variable"'),
+    document.fonts.load('400 120px "Bodoni Moda Variable"'),
+    document.fonts.load('italic 400 120px "Bodoni Moda Variable"'),
     document.fonts.load('500 40px "Anek Latin Variable"'),
     document.fonts.load('600 60px "Anek Telugu Variable"', "స్వాగతం"),
   ]).catch(() => {});
@@ -44,7 +44,7 @@ export async function drawTrunkCard(ids: string[], url: string, storeLine: strin
   const ctx = canvas.getContext("2d")!;
 
   // Ink background with a kumkum glow and Kanchi checks
-  ctx.fillStyle = "#120b08";
+  ctx.fillStyle = "#22051b";
   ctx.fillRect(0, 0, W, H);
   const g = ctx.createRadialGradient(W * 0.8, 120, 50, W * 0.8, 120, 1100);
   g.addColorStop(0, "rgba(179,18,46,.55)");
@@ -89,8 +89,8 @@ export async function drawTrunkCard(ids: string[], url: string, storeLine: strin
   ctx.letterSpacing = "10px";
   ctx.fillText("SHOBHA SAREES", W / 2, 300);
   ctx.letterSpacing = "0px";
-  ctx.fillStyle = "#f7f1e3";
-  ctx.font = 'italic 400 120px "Fraunces Variable", serif';
+  ctx.fillStyle = "#fff1f4";
+  ctx.font = 'italic 400 120px "Bodoni Moda Variable", serif';
   ctx.fillText("My trunk", W / 2, 440);
 
   // Collage of up to 6 sarees
@@ -112,8 +112,8 @@ export async function drawTrunkCard(ids: string[], url: string, storeLine: strin
 
   // Footer: store line, greeting, QR
   ctx.textAlign = "left";
-  ctx.fillStyle = "#f7f1e3";
-  ctx.font = '400 54px "Fraunces Variable", serif';
+  ctx.fillStyle = "#fff1f4";
+  ctx.font = '400 54px "Bodoni Moda Variable", serif';
   ctx.fillText(`${ids.length} ${ids.length === 1 ? "saree" : "sarees"} saved`, 90, 1640);
   ctx.fillStyle = "#d9cfba";
   ctx.font = '500 32px "Anek Latin Variable", sans-serif';
@@ -127,11 +127,11 @@ export async function drawTrunkCard(ids: string[], url: string, storeLine: strin
   qr.make();
   const n = qr.getModuleCount();
   const size = 230, cell = size / n, qx = W - 90 - size, qy = 1575;
-  ctx.fillStyle = "#f7f1e3";
+  ctx.fillStyle = "#fff1f4";
   ctx.beginPath();
   ctx.roundRect(qx - 16, qy - 16, size + 32, size + 32, 18);
   ctx.fill();
-  ctx.fillStyle = "#120b08";
+  ctx.fillStyle = "#22051b";
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect(qx + c * cell, qy + r * cell, Math.ceil(cell), Math.ceil(cell));
 
   return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.88));

@@ -51,10 +51,10 @@ const PALLU = `<svg class="pallu" viewBox="0 0 1600 1000" preserveAspectRatio="n
 const WW = "min(84vw,560px)";
 
 export const SPLASH_CSS = `
-#splash{position:fixed;inset:0;z-index:100;display:none;overflow:hidden;background:#120b08;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+#splash{position:fixed;inset:0;z-index:100;display:none;overflow:hidden;background:#22051b;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 html[data-splash=first] #splash,html[data-splash=return] #splash{display:block}
 #splash .stage{position:absolute;inset:0}
-#splash .ink{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 50%,#2b130d 0%,#120b08 70%)}
+#splash .ink{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 50%,#2b130d 0%,#22051b 70%)}
 #splash .threads{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 #splash .threads path{fill:none;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
 #splash .threads circle{opacity:0}
@@ -71,7 +71,7 @@ html[data-splash=first] #splash,html[data-splash=return] #splash{display:block}
 #splash .window img,#splash .full-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 #splash .window picture,#splash .full-photo{position:absolute;inset:0;display:block}
 #splash .full-photo{opacity:0}
-#splash .skip{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));font:500 10px system-ui,sans-serif;letter-spacing:.28em;color:#f7f1e3aa;border:1px solid #c9a44c55;border-radius:99px;padding:7px 12px;opacity:0}
+#splash .skip{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));font:500 10px system-ui,sans-serif;letter-spacing:.28em;color:#fff1f4aa;border:1px solid #c9a44c55;border-radius:99px;padding:7px 12px;opacity:0}
 #splash .pallu{position:absolute;top:-10%;left:0;width:260%;height:120%;transform:translateX(105%) skewX(-8deg);will-change:transform}
 
 html[data-splash=first] #splash.full .threads{animation:sp-in .2s forwards,sp-out .6s 1.35s ease-in forwards}
