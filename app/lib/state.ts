@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { stores } from "@content/stores";
 import { byDistance, type StoreWithKm } from "./geo";
 
-function createStore<T>(initial: T, persistKey?: string) {
+function createStore<T>(initial: T, persistKey?: string, migrate?: (v: T) => T) {
   let value = initial;
   let loaded = !persistKey;
   const listeners = new Set<() => void>();
@@ -13,7 +13,7 @@ function createStore<T>(initial: T, persistKey?: string) {
     loaded = true;
     try {
       const raw = localStorage.getItem(persistKey!);
-      if (raw) value = JSON.parse(raw);
+      if (raw) value = migrate ? migrate(JSON.parse(raw)) : JSON.parse(raw);
     } catch {}
   };
   return {
@@ -36,7 +36,9 @@ function useStore<T>(s: ReturnType<typeof createStore<T>>) {
 }
 
 // Shortlist ("My trunk")
-const trunk = createStore<string[]>([], "shobha.trunk.v1");
+// Catalogue ids that were renamed (old → new), so sarees saved under the old id stay in the trunk.
+export const RENAMED_IDS: Record<string, string> = { "vandana-broacade-silk-saree": "vandana-brocade-silk-saree" };
+const trunk = createStore<string[]>([], "shobha.trunk.v1", (ids) => ids.map((id) => RENAMED_IDS[id] ?? id));
 export const useTrunk = () => useStore(trunk);
 export const trunkStore = trunk;
 export function toggleTrunk(id: string) {

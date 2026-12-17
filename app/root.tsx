@@ -16,6 +16,7 @@ import { NavThread, ScrollThread } from "./components/Progress";
 import { PullToRefresh } from "./components/PullToRefresh";
 import { setAccent } from "./lib/state";
 import { markHydrated } from "./lib/lazyScene";
+import { guardWhatsAppTaps } from "./lib/links";
 import type { Route } from "./+types/root";
 
 export const links: LinksFunction = () => [
@@ -73,6 +74,7 @@ export default function App() {
 
   useEffect(() => {
     markHydrated();
+    const unguard = guardWhatsAppTaps();
     const f = currentFestival();
     if (f) setAccent(f.accent);
     watchJank();
@@ -94,6 +96,7 @@ export default function App() {
     if ("serviceWorker" in navigator && import.meta.env.PROD) navigator.serviceWorker.register("/sw.js").catch(() => {});
     return () => {
       removeEventListener("pointerdown", onDown);
+      unguard();
       stop();
     };
   }, []);

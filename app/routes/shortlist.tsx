@@ -6,7 +6,7 @@ import { ItemCard } from "~/components/ItemCard";
 import { Picture } from "~/components/Picture";
 import { IconClose, IconShare, IconWhatsApp, IconArrow } from "~/components/Icons";
 import { displayName, itemById, weaveName } from "~/lib/images";
-import { orderedStores, trunkStore, useLocation, useTrunk } from "~/lib/state";
+import { orderedStores, RENAMED_IDS, trunkStore, useLocation, useTrunk } from "~/lib/state";
 import { share } from "~/lib/links";
 import { t } from "~/lib/i18n";
 import { seo } from "~/lib/seo";
@@ -18,7 +18,7 @@ export default function Shortlist() {
   useLocation();
   const mine = useTrunk();
   const [params] = useSearchParams();
-  const sharedIds = (params.get("items") ?? "").split(",").filter((id) => itemById(id));
+  const sharedIds = (params.get("items") ?? "").split(",").map((id) => RENAMED_IDS[id] ?? id).filter((id) => itemById(id));
   const viewingShared = sharedIds.length > 0;
   const ids = viewingShared ? sharedIds : mine;
   const items = ids.map(itemById).filter((i) => !!i);

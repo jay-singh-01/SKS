@@ -42,16 +42,16 @@ export function SwipeDeck({ limit, onExhausted }: { limit?: number; onExhausted?
   const [pos, setPos] = useState(0);
   const [exitDir, setExitDir] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
-  const advance = (dir: "left" | "right" | "up") => {
+  const advance = (dir: "left" | "right" | "ask") => {
     const card = deck[pos];
     if (card?.kind === "item") {
       if (dir === "right") addToTrunk(card.item.id), haptic(12);
-      if (dir === "up") {
+      if (dir === "ask") {
         const l = askLink(undefined, orderedStores(), t.wa.item(displayName(card.item), weaveName(card.item.weave), card.item.id));
         window.open(l.href, l.kind === "tel" ? "_self" : "_blank");
       }
     }
-    setExitDir(dir === "left" ? { x: -600, y: 40 } : dir === "right" ? { x: 600, y: 40 } : { x: 0, y: -800 });
+    setExitDir(dir === "left" ? { x: -600, y: 40 } : dir === "right" ? { x: 600, y: 40 } : { x: 0, y: -260 });
     if (pos + 1 >= deck.length) {
       onExhausted?.();
       setRound((r) => r + 1);
@@ -74,7 +74,7 @@ export function SwipeDeck({ limit, onExhausted }: { limit?: number; onExhausted?
         <button className="grid h-16 w-16 place-items-center rounded-full border border-ivory/25 bg-ink-2 text-ivory/80 active:scale-90 transition-transform" aria-label="Skip" onClick={() => advance("left")}>
           <IconClose size={26} />
         </button>
-        <button className="grid h-14 w-14 place-items-center rounded-full bg-[#177a42] text-white active:scale-90 transition-transform" aria-label={t.item.ask} onClick={() => advance("up")}>
+        <button className="grid h-14 w-14 place-items-center rounded-full bg-[#177a42] text-white active:scale-90 transition-transform" aria-label={t.item.ask} data-wa onClick={() => advance("ask")}>
           <IconWhatsApp size={24} />
         </button>
         <button className="grid h-16 w-16 place-items-center rounded-full bg-zari text-ink active:scale-90 transition-transform" aria-label={t.item.heart} onClick={() => advance("right")}>
@@ -86,7 +86,7 @@ export function SwipeDeck({ limit, onExhausted }: { limit?: number; onExhausted?
   );
 }
 
-function SwipeCard({ card, depth, onSwipe, exitDir }: { card: Card; depth: number; onSwipe: (d: "left" | "right" | "up") => void; exitDir: { x: number; y: number } }) {
+function SwipeCard({ card, depth, onSwipe, exitDir }: { card: Card; depth: number; onSwipe: (d: "left" | "right") => void; exitDir: { x: number; y: number } }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotate = useTransform(x, [-220, 220], [-14, 14]);

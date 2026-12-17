@@ -54,3 +54,28 @@ export async function share(data: { title: string; text?: string; url: string; f
     return "failed";
   }
 }
+
+/**
+ * A thumb that lands on a WhatsApp button while scrolling can register as a tap. This guard ignores taps on any
+ * WhatsApp link or button (`a[href^="https://wa.me"]`, `[data-wa]`) that arrive during a scroll or within 450 ms of
+ * one, so scrolling never opens WhatsApp. Deliberate taps on a still page work as normal. Returns a cleanup.
+ */
+export function guardWhatsAppTaps() {
+  let lastScroll = -Infinity;
+  const mark = () => (lastScroll = performance.now());
+  const onClick = (e: MouseEvent) => {
+    const el = (e.target as Element | null)?.closest?.('a[href^="https://wa.me"], [data-wa]');
+    if (el && performance.now() - lastScroll < 450) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+  addEventListener("scroll", mark, { passive: true, capture: true });
+  addEventListener("touchmove", mark, { passive: true });
+  document.addEventListener("click", onClick, true);
+  return () => {
+    removeEventListener("scroll", mark, { capture: true });
+    removeEventListener("touchmove", mark);
+    document.removeEventListener("click", onClick, true);
+  };
+}

@@ -60,7 +60,7 @@ await step("stories", async () => {
 await step("picker-nearest", async () => {
   await page.evaluate(() => scrollTo(0, 0));
   await wait(400);
-  await page.getByRole("button", { name: "Find your nearest Shobha" }).click();
+  await page.getByRole("button", { name: "Find your nearest Shobha" }).first().click();
   await wait(1000);
   await page.getByRole("dialog").getByRole("button", { name: "Nearest to me" }).click();
   await wait(1200);
@@ -136,7 +136,7 @@ await step("quiz", async () => {
 });
 
 await step("swipe-teaser", async () => {
-  const card = page.locator("#find .touch-none").last();
+  const card = page.locator("#find .touch-pan-y").last();
   await card.scrollIntoViewIfNeeded();
   await wait(600);
   await shot("swipe-before");

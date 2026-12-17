@@ -8,7 +8,7 @@
 //   3.5–4.3  SAREES, స్వాగతం · ಸ್ವಾಗತ and the tagline appear
 //   4.6–6.3  the gold letters become windows onto silk; the name rushes towards you until the photo fills the screen
 //   6.55–8.1 a zari-bordered pallu sweeps across and pulls away, revealing the same photograph as the hero
-// Short version (~2.8 s; reloads, deep links, low-end phones): the name is stitched and gilded, then the pallu.
+// Short version (~1.5 s; reloads, deep links, low-end phones): the name is stitched and gilded, then the pallu.
 // Reduced motion or no JavaScript: no splash. Tap anywhere to skip.
 import art from "./generated/splash.json";
 import manifest from "./generated/images.json";
@@ -96,12 +96,12 @@ html[data-splash=first] #splash.full{animation:sp-bgoff 0s 7.3s forwards,sp-off 
 
 html[data-splash=return] #splash .threads,html[data-splash=return] #splash .window,html[data-splash=return] #splash .full-photo,html[data-splash=return] #splash .sg,html[data-splash=return] #splash .tag,
 #splash.mini .sg,#splash.mini .tag{display:none}
-html[data-splash=return] #splash .word path,html[data-splash=first] #splash.mini .word path{animation:sp-draw .75s calc(.1s + var(--i) * .1s) cubic-bezier(.45,0,.2,1) forwards,sp-gild .5s calc(.85s + var(--i) * .04s) ease-out forwards}
-html[data-splash=return] #splash .band,html[data-splash=first] #splash.mini .band{animation:sp-band .6s .9s cubic-bezier(.22,1,.36,1) forwards}
-html[data-splash=return] #splash .sarees,html[data-splash=first] #splash.mini .sarees{animation:sp-wm .7s 1s cubic-bezier(.22,1,.36,1) forwards}
-html[data-splash=return] #splash .stage,html[data-splash=first] #splash.mini .stage{animation:sp-hide 0s 2.1s forwards}
-html[data-splash=return] #splash .pallu,html[data-splash=first] #splash.mini .pallu{animation:sp-sweep 1.3s 1.45s cubic-bezier(.65,0,.35,1) forwards}
-html[data-splash=return] #splash,html[data-splash=first] #splash.mini{animation:sp-bgoff 0s 2.1s forwards,sp-off 0s 2.8s forwards}
+html[data-splash=return] #splash .word path,html[data-splash=first] #splash.mini .word path{animation:sp-draw .45s calc(.05s + var(--i) * .05s) cubic-bezier(.45,0,.2,1) forwards,sp-gild .35s calc(.45s + var(--i) * .03s) ease-out forwards}
+html[data-splash=return] #splash .band,html[data-splash=first] #splash.mini .band{animation:sp-band .4s .5s cubic-bezier(.22,1,.36,1) forwards}
+html[data-splash=return] #splash .sarees,html[data-splash=first] #splash.mini .sarees{animation:sp-wm .45s .55s cubic-bezier(.22,1,.36,1) forwards}
+html[data-splash=return] #splash .stage,html[data-splash=first] #splash.mini .stage{animation:sp-hide 0s 1.05s forwards}
+html[data-splash=return] #splash .pallu,html[data-splash=first] #splash.mini .pallu{animation:sp-sweep .75s .75s cubic-bezier(.65,0,.35,1) forwards}
+html[data-splash=return] #splash,html[data-splash=first] #splash.mini{animation:sp-bgoff 0s 1.05s forwards,sp-off 0s 1.5s forwards}
 
 html[data-splash=skipped] #splash{display:block;animation:sp-gone .35s ease-in forwards}
 @keyframes sp-draw{to{stroke-dashoffset:0}}
