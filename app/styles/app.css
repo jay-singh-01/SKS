@@ -481,8 +481,11 @@ html[data-tier="c"] .reel-play { animation: none; }
 @keyframes lens-in { from { opacity: 0; transform: scale(0.6) translateY(20px); } }
 
 /* ---------- S7 Bridal trunk ---------- */
-.trunk { view-timeline: --trunk block; --tx: 0; --ty: 0; }
-.trunk-drape { transform: translateY(calc(var(--i) * 4%)) rotate(calc((var(--i) - 1.5) * 5deg)); }
+.trunk { --tx: 0; --ty: 0; }
+.trunk-stage { view-timeline: --trunk block; }
+/* Open by default (no scroll timelines, tier C, reduced motion); the scroll animation runs from closed to this. */
+.trunk-lid { transform-box: view-box; transform-origin: 20px 72px; transform: rotate(-72deg); filter: drop-shadow(8px 10px 12px rgb(0 0 0 / 0.45)); }
+.trunk-drape { transform-origin: 50% 100%; transform: translateY(var(--y)) rotate(var(--r)); }
 .foil { overflow: hidden; }
 .foil::after {
   content: "";
@@ -495,13 +498,13 @@ html[data-tier="c"] .reel-play { animation: none; }
 .is-shimmer .foil::after { animation: none; transform: translate(calc(var(--tx) * 30%), calc(var(--ty) * 30%)); transition: transform 120ms linear; }
 @keyframes foil-slow { from { transform: translate(-30%, -30%); } to { transform: translate(30%, 30%); } }
 @supports (animation-timeline: view()) {
-  html:not([data-tier="c"]) .trunk-lid { animation: lid-open linear both; animation-timeline: --trunk; animation-range: entry 15% cover 30%; }
-  html:not([data-tier="c"]) .trunk-drape { animation: drape-rise linear both; animation-timeline: --trunk; animation-range: entry calc(25% + var(--i) * 8%) cover calc(28% + var(--i) * 5%); }
+  html:not([data-tier="c"]) .trunk-lid { animation: lid-open linear both; animation-timeline: --trunk; animation-range: entry 10% entry 70%; }
+  html:not([data-tier="c"]) .trunk-drape { animation: drape-rise linear both; animation-timeline: --trunk; animation-range: entry calc(40% + var(--i) * 10%) cover calc(42% + var(--i) * 4%); }
 }
-@keyframes lid-open { from { transform: rotate(0deg); } to { transform: rotate(-24deg) translate(-30px, -60px); } }
+@keyframes lid-open { from { transform: none; } 75% { transform: rotate(-78deg); } to { transform: rotate(-72deg); } }
 @keyframes drape-rise {
-  from { transform: translateY(70%) rotate(0deg) scale(0.85); opacity: 0; }
-  to { transform: translateY(calc(var(--i) * 4%)) rotate(calc((var(--i) - 1.5) * 5deg)); opacity: 1; }
+  from { transform: translateY(85%) rotate(0deg) scale(0.8); opacity: 0; }
+  to { transform: translateY(var(--y)) rotate(var(--r)); opacity: 1; }
 }
 
 /* ---------- Zari thread down the page, and the knot ---------- */
@@ -526,9 +529,6 @@ html[data-tier="c"] .reel-play { animation: none; }
 @keyframes step-in { from { opacity: 0; transform: translateX(48px); } }
 .unfold { transform-origin: top center; animation: unfold 800ms var(--ease-silk) both; animation-delay: calc(150ms + var(--i) * 350ms); }
 @keyframes unfold { from { opacity: 0; transform: perspective(800px) rotateX(-80deg) translateY(30px); } }
-/* Static (tier C, reduced motion, no scroll timelines): show the trunk already open. */
-html[data-tier="c"] .trunk-lid { transform: rotate(-24deg) translate(-30px, -60px); }
-@supports not (animation-timeline: view()) { .trunk-lid { transform: rotate(-24deg) translate(-30px, -60px); } }
 
 /* Festival card: the whole card unfolds top to bottom like a saree; the photo settles inside it. */
 @supports (animation-timeline: view()) {

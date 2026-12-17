@@ -50,19 +50,33 @@ export function BridalTrunk({ standalone = false }: { standalone?: boolean }) {
         <p className="mt-3 max-w-sm text-ivory/80">Muhurtham pattu, reception drapes and every ritual in between. Open the trunk.</p>
       </div>
 
-      <div className="trunk-stage relative mx-auto mt-10 h-[150vw] max-h-[760px] w-full max-w-[520px]">
-        {/* Drapes rising out of the trunk */}
+      <div className="trunk-stage relative mx-auto mt-6 h-[128vw] max-h-[640px] w-full max-w-[520px]">
+        {/* The lid, hinged at its left edge, swings up and stays propped open beside the drapes */}
+        <svg viewBox="0 0 400 220" overflow="visible" className="absolute inset-x-[4%] bottom-0 z-[5] w-[92%] overflow-visible" aria-hidden="true">
+          <defs>
+            <linearGradient id="wood-lid" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stopColor="#7a3218" />
+              <stop offset="1" stopColor="#3a150a" />
+            </linearGradient>
+          </defs>
+          <g className="trunk-lid">
+            <path d="M20 72 Q200 -8 380 72 Z" fill="url(#wood-lid)" stroke="#E8B64A" strokeWidth="3" strokeLinejoin="round" />
+            <path d="M44 66 Q200 6 356 66" fill="none" stroke="#E8B64A" strokeWidth="1.4" strokeDasharray="2 6" />
+            <circle cx="200" cy="40" r="7" fill="#E8B64A" />
+          </g>
+        </svg>
+        {/* Drapes rising out of the trunk in a fan */}
         {DRAPES.map((d, i) => (
           <div
             key={d}
-            className="trunk-drape absolute bottom-[22%] w-[46%] overflow-hidden rounded-t-[999px] rounded-b-xl shadow-[0_20px_50px_rgb(0_0_0/0.5)] ring-1 ring-zari/40"
-            style={{ left: `${[4, 50, 27, 62][i]}%`, ["--i" as string]: i, zIndex: [2, 2, 3, 1][i], aspectRatio: "3/4.4" }}
+            className="trunk-drape absolute bottom-[24%] w-[40%] overflow-hidden rounded-t-[999px] rounded-b-xl shadow-[0_20px_50px_rgb(0_0_0/0.5)] ring-1 ring-zari/40"
+            style={{ left: `${[11, 24, 38, 49][i]}%`, ["--i" as string]: i, ["--r" as string]: `${(i - 1.5) * 8}deg`, ["--y" as string]: `${Math.abs(i - 1.5) * 7}%`, zIndex: [2, 4, 3, 1][i], aspectRatio: "3/4.4" }}
           >
             <Picture id={d} sizes="50vw" className="h-full w-full" position="50% 20%" />
             <div className="foil absolute inset-0" aria-hidden="true" />
           </div>
         ))}
-        {/* The trunk (original SVG) */}
+        {/* The trunk body (original SVG), in front of the drapes */}
         <svg viewBox="0 0 400 220" className="absolute inset-x-[4%] bottom-0 z-10 w-[92%]" aria-hidden="true">
           <defs>
             <linearGradient id="wood" x1="0" x2="0" y1="0" y2="1">
@@ -70,16 +84,12 @@ export function BridalTrunk({ standalone = false }: { standalone?: boolean }) {
               <stop offset="1" stopColor="#3a150a" />
             </linearGradient>
           </defs>
-          <g className="trunk-lid" style={{ transformOrigin: "200px 70px" }}>
-            <path d="M20 70 Q200 -10 380 70 Z" fill="url(#wood)" stroke="#C9A44C" strokeWidth="3" />
-            <path d="M40 66 Q200 4 360 66" fill="none" stroke="#C9A44C" strokeWidth="1.2" strokeDasharray="2 5" />
-          </g>
-          <rect x="20" y="70" width="360" height="140" rx="10" fill="url(#wood)" stroke="#C9A44C" strokeWidth="3" />
-          <path d="M20 100h360M20 180h360" stroke="#C9A44C" strokeWidth="2" />
+          <rect x="20" y="70" width="360" height="140" rx="10" fill="url(#wood)" stroke="#E8B64A" strokeWidth="3" />
+          <path d="M20 100h360M20 180h360" stroke="#E8B64A" strokeWidth="2" />
           {Array.from({ length: 18 }, (_, i) => (
-            <path key={i} d={`M${30 + i * 20} 100l10-12 10 12z`} fill="#C9A44C" opacity=".85" />
+            <path key={i} d={`M${30 + i * 20} 100l10-12 10 12z`} fill="#E8B64A" opacity=".85" />
           ))}
-          <rect x="180" y="118" width="40" height="44" rx="6" fill="#C9A44C" />
+          <rect x="180" y="118" width="40" height="44" rx="6" fill="#E8B64A" />
           <circle cx="200" cy="136" r="5" fill="#3a150a" />
           <path d="M200 141v10" stroke="#3a150a" strokeWidth="3" />
         </svg>
